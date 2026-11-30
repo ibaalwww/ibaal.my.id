@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iBaal CERT — Private iOS Certificates & Custom App Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-obsidian: #09090B;
+            --gold-primary: #D4AF37;
+            --gold-light: #E8C966;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-obsidian);
+            color: #F4F4F5;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212, 175, 55, 0.11), transparent),
+                radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.05), transparent 40%);
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .rainbow-border-card {
+            position: relative;
+            border-radius: 20px;
+            padding: 1.5px;
+            background: linear-gradient(120deg, #22d3ee, #a855f7, #f472b6, #fbbf24, #34d399, #22d3ee);
+            background-size: 300% 300%;
+            animation: borderFlow 12s ease infinite;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .rainbow-border-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .rainbow-border-card.card-paused,
+        .rainbow-border-card.card-paused:hover {
+            animation-play-state: paused !important;
+            box-shadow: 0 0 0 2px rgba(232, 201, 102, 0.75), 0 16px 36px -12px rgba(232, 201, 102, 0.25);
+        }
+
+        .rainbow-card-inner {
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            border-radius: 18.5px;
+            background: linear-gradient(180deg, rgba(20, 20, 25, 0.96) 0%, rgba(12, 12, 15, 0.99) 100%);
+        }
+
+        .kw-gold {
+            display: inline-block;
+            padding: 1px 7px;
+            border-radius: 6px;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(232, 201, 102, 0.55);
+            color: #FDE68A;
+            font-weight: 700;
+        }
+
+        .kw-rose {
+            display: inline-block;
+            padding: 1px 7px;
+            border-radius: 6px;
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(251, 113, 133, 0.55);
+            color: #FECDD3;
+            font-weight: 700;
+        }
+
+        .kw-cyan {
+            display: inline-block;
+            padding: 1px 7px;
+            border-radius: 6px;
+            background: rgba(6, 182, 212, 0.14);
+            border: 1px solid rgba(34, 211, 238, 0.55);
+            color: #A5F3FC;
+            font-weight: 700;
+        }
+
+        .kw-amber {
+            display: inline-block;
+            padding: 1px 7px;
+            border-radius: 6px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            color: #FDE68A;
+            font-weight: 700;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B8860B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #E5C158 0%, #C59B27 100%);
+            color: #09090B;
+            font-weight: 700;
+            border: 1px solid rgba(254, 240, 138, 0.75);
+            transition: all 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.07);
+            box-shadow: 0 8px 24px -4px rgba(212, 175, 55, 0.45);
+        }
+
+        .btn-wa-vivid {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1.5px solid rgba(52, 211, 153, 0.78);
+            color: #ECFDF5;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
+            transition: all 0.18s ease;
+        }
+
+        .btn-wa-vivid:hover {
+            background: rgba(16, 185, 129, 0.26);
+            border-color: #34D399;
+            box-shadow: 0 0 22px rgba(52, 211, 153, 0.45);
+        }
+
+        .btn-wa-vivid:active {
+            background: #10B981;
+            border-color: #A7F3D0;
+            color: #052E16;
+            transform: scale(0.98);
+        }
+
+        .btn-tele-vivid {
+            background: rgba(14, 165, 233, 0.15);
+            border: 1.5px solid rgba(56, 189, 248, 0.78);
+            color: #F0F9FF;
+            box-shadow: 0 0 14px rgba(14, 165, 233, 0.24);
+            transition: all 0.18s ease;
+        }
+
+        .btn-tele-vivid:hover {
+            background: rgba(14, 165, 233, 0.26);
+            border-color: #38BDF8;
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+        }
+
+        .btn-tele-vivid:active {
+            background: #0EA5E9;
+            border-color: #BAE6FD;
+            color: #082F49;
+            transform: scale(0.98);
+        }
+
+        .pkg-mod-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.12;
+            overflow: hidden;
+        }
+
+        .bypass-lock-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+            overflow: hidden;
+            background-image: radial-gradient(rgba(232, 201, 102, 0.24) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        .imei-network-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.18;
+            overflow: hidden;
+            background-image:
+                linear-gradient(to right, rgba(251, 191, 36, 0.18) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(251, 191, 36, 0.18) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .warranty-highlight-card {
+            background: linear-gradient(160deg, rgba(16, 42, 34, 0.94) 0%, rgba(12, 22, 20, 0.99) 100%);
+            border-radius: 18.5px;
+        }
+
+        @keyframes stackDrop1 {
+            0% { opacity: 0; transform: scale(1.08) rotate(0deg); }
+            100% { opacity: 1; transform: scale(1) rotate(-1.5deg); }
+        }
+        @keyframes stackDrop2 {
+            0% { opacity: 0; transform: translateY(-28px) scale(1.1) rotate(-15deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(-7.5deg); }
+        }
+        @keyframes stackDrop3 {
+            0% { opacity: 0; transform: translateY(-28px) scale(1.1) rotate(15deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(6.5deg); }
+        }
+        .photo-stack-stage {
+            position: relative;
+            width: 100%;
+            height: 365px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (min-width: 640px) {
+            .photo-stack-stage {
+                height: 415px;
+            }
+        }
+        .stack-photo {
+            position: absolute;
+            max-width: 92%;
+            max-height: 340px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.92);
+            background: #14151b;
+            transition: transform 0.25s ease;
+        }
+        @media (min-width: 640px) {
+            .stack-photo {
+                max-height: 385px;
+            }
+        }
+        .stack-photo-1 {
+            z-index: 10;
+            animation: stackDrop1 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .stack-photo-2 {
+            z-index: 20;
+            opacity: 0;
+            animation: stackDrop2 0.48s cubic-bezier(0.22, 1, 0.36, 1) 2s forwards;
+        }
+        .stack-photo-3 {
+            z-index: 30;
+            opacity: 0;
+            animation: stackDrop3 0.48s cubic-bezier(0.22, 1, 0.36, 1) 2.85s forwards;
+        }
+
+        .ios-alert-box {
+            background: rgba(34, 36, 42, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+            border-radius: 22px;
+        }
+
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] summary .faq-chevron {
+            transform: rotate(180deg);
+            color: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#D4AF37] selection:text-black">
+
+    <!-- ================= 3-SECOND ENTRY POPUP MODAL ================= -->
+    <div id="entry-popup" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity duration-300">
+        <div class="relative w-full max-w-md sm:max-w-lg rounded-3xl bg-[#111116] border-2 border-[#E8C966]/75 shadow-[0_25px_70px_rgba(0,0,0,0.95)] p-4 sm:p-6 text-center">
+            <button type="button" onclick="closeEntryPopup()" aria-label="Tutup popup" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white text-xs flex items-center justify-center transition">
+                <i class="fas fa-xmark"></i>
+            </button>
+
+            <span class="inline-block text-[10px] font-mono-code uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/50 text-rose-300 font-bold mb-2">
+                iBaal CERT Alert
+            </span>
+
+            <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white leading-tight mb-3">
+                CAPEK DENGAN <span class="gold-gradient-text">CERT GRATISAN ?</span>
+            </h2>
+
+            <div class="rounded-2xl bg-[#090A0F] border border-white/10 p-3 mb-3 select-none overflow-hidden">
+                <div class="photo-stack-stage">
+                    <img src="foto1.jpg" data-base="foto1" onerror="tryNextExt(this)" alt="Bukti Error 1" class="stack-photo stack-photo-1">
+                    <img src="foto2.jpg" data-base="foto2" onerror="tryNextExt(this)" alt="Bukti Error 2" class="stack-photo stack-photo-2">
+                    <img src="foto3.jpg" data-base="foto3" onerror="tryNextExt(this)" alt="Bukti Error 3" class="stack-photo stack-photo-3">
+                </div>
+            </div>
+
+            <p class="text-[11px] text-zinc-400 font-mono-code">
+                Menutup otomatis dalam <span id="popup-countdown" class="text-[#E8C966] font-bold">5</span>s
+            </p>
+        </div>
+    </div>
+
+    <!-- ================= MINIMAL EDITORIAL NAVBAR ================= -->
+    <header class="sticky top-0 z-40 bg-[#09090B]/85 backdrop-blur-xl border-b border-white/[0.07]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-[#151519] border border-[#D4AF37]/40 flex items-center justify-center shadow-inner">
+                    <i class="fab fa-apple text-base text-[#E8C966]"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-base tracking-tight text-white">iBaal <span class="gold-gradient-text">CERT</span></span>
+                    <span class="block text-[10px] font-mono-code uppercase tracking-widest text-zinc-400">Private iOS Developer Access</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-zinc-400">
+                <a href="#about-cert" data-i18n="nav-about" class="hover:text-[#E8C966] transition-colors">Tentang Cert</a>
+                <a href="#packages" data-i18n="nav-packages" class="hover:text-[#E8C966] transition-colors">Paket & Harga</a>
+                <a href="#compatibility" data-i18n="nav-compat" class="hover:text-[#E8C966] transition-colors">App Installer</a>
+                <a href="#faq" data-i18n="nav-faq" class="hover:text-[#E8C966] transition-colors">FAQ</a>
+                <a href="#reviews" data-i18n="nav-reviews" class="hover:text-[#E8C966] transition-colors">Review</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <div class="inline-flex bg-[#131317] p-0.5 rounded-lg border border-white/10">
+                    <button onclick="setLang('id')" id="lang-id" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#D4AF37] text-black transition">ID</button>
+                    <button onclick="setLang('en')" id="lang-en" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-zinc-400 hover:text-white transition">EN</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 sm:pt-14 sm:pb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E8C966]"></span>
+                    <span data-i18n="hero-eyebrow" class="text-[11px] font-mono-code uppercase tracking-widest text-[#E8C966]">Official 1-Year UDID Registration • No PC Required</span>
+                </div>
+
+                <h1 data-i18n="hero-opening-caption" class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.12] mb-4 uppercase">
+                    CAPEK DENGAN <span class="gold-gradient-text">CERT GRATISAN ?</span>
+                </h1>
+
+                <p data-i18n="hero-subtitle" class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-6">
+                    Daftarkan UDID iPhone/iPad kamu secara resmi untuk akses aplikasi kustom (<span class="kw-gold font-mono-code text-xs">.ipa</span>) tanpa PC, anti blokir dadakan, dan terlindungi garansi <span class="kw-cyan text-xs">1x Free Replace</span>.
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                    <a href="#packages" data-i18n="hero-cta-primary" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2">
+                        <span>Pilih Paket Sekarang</span>
+                        <i class="fas fa-arrow-down text-xs"></i>
+                    </a>
+                    <a href="https://wa.me/6285359220642" target="_blank" data-i18n="hero-cta-secondary" class="btn-wa-vivid px-5 py-3 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-2">
+                        <i class="fab fa-whatsapp text-emerald-400"></i>
+                        <span>Konsultasi Admin</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 sm:gap-6 mt-8 pt-6 border-t border-white/[0.08] max-w-lg mx-auto lg:mx-0">
+                    <div>
+                        <p class="text-lg sm:text-2xl font-extrabold text-white font-mono-code">365<span class="text-[#D4AF37] text-sm ml-1">Days</span></p>
+                        <p data-i18n="metric-1" class="text-[11px] text-zinc-400 mt-0.5">Masa Aktif Sertifikat</p>
+                    </div>
+                    <div>
+                        <p class="text-lg sm:text-2xl font-extrabold text-emerald-400 font-mono-code">1x<span class="text-emerald-300 text-sm ml-1">Free</span></p>
+                        <p data-i18n="metric-2" class="text-[11px] text-zinc-400 mt-0.5">Garansi Replace Resmi</p>
+                    </div>
+                    <div>
+                        <p class="text-lg sm:text-2xl font-extrabold text-white font-mono-code">6<span class="text-[#D4AF37] text-sm ml-1">Signers</span></p>
+                        <p data-i18n="metric-3" class="text-[11px] text-zinc-400 mt-0.5">App Installer Didukung</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auto-Sliding 3 Pure HTML/CSS Visuals -->
+            <div class="lg:col-span-5">
+                <div onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                    <div class="rainbow-card-inner p-4 sm:p-5">
+                        <div class="card-content">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span data-i18n="slider-badge" class="kw-rose text-[10px] font-mono-code uppercase tracking-widest">
+                                    <i class="fas fa-circle-exclamation mr-1"></i> Dampak Cert Gratisan
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="event.stopPropagation(); prevSlide();" aria-label="Previous slide" class="w-7 h-7 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs text-zinc-300 flex items-center justify-center transition">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button type="button" onclick="event.stopPropagation(); nextSlide();" aria-label="Next slide" class="w-7 h-7 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs text-zinc-300 flex items-center justify-center transition">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="min-h-[225px] flex items-center justify-center">
+                                <div id="slide-0" class="hero-slide w-full rounded-2xl bg-[#090A0F] border border-white/10 p-4 select-none">
+                                    <div class="ios-alert-box p-4 text-center">
+                                        <p class="text-[10px] font-mono-code uppercase tracking-widest text-rose-400 mb-1">iOS Installer Error</p>
+                                        <p class="text-white text-sm font-bold mb-1">Unable to Install “ESign”</p>
+                                        <p class="text-zinc-400 text-[11px] mb-3.5">This app cannot be installed because its integrity could not be verified.</p>
+                                        <div class="w-full py-2 rounded-xl bg-[#0A84FF] text-white text-xs font-bold">OK</div>
+                                    </div>
+                                </div>
+
+                                <div id="slide-1" class="hero-slide hidden w-full rounded-2xl bg-[#090A0F] border border-white/10 p-4 select-none">
+                                    <p class="text-[10px] font-mono-code uppercase tracking-widest text-sky-400 text-center mb-3">Signer Status Preview</p>
+                                    <div class="grid grid-cols-2 gap-3 max-w-[240px] mx-auto">
+                                        <div class="bg-[#14161D] border border-sky-400/35 rounded-2xl p-3 text-center">
+                                            <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center font-black text-white text-sm mb-1.5">
+                                                KS
+                                            </div>
+                                            <p class="text-xs font-bold text-white">KSign</p>
+                                            <p class="text-[10px] text-rose-300 font-mono-code mt-0.5"><i class="fas fa-cloud-arrow-down"></i> Revoked</p>
+                                        </div>
+                                        <div class="bg-[#14161D] border border-cyan-400/35 rounded-2xl p-3 text-center">
+                                            <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-bold italic text-white text-xs mb-1.5">
+                                                E·Sign
+                                            </div>
+                                            <p class="text-xs font-bold text-white">ESign</p>
+                                            <p class="text-[10px] text-rose-300 font-mono-code mt-0.5"><i class="fas fa-cloud-arrow-down"></i> Blocked</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="slide-2" class="hero-slide hidden w-full rounded-2xl bg-[#090A0F] border border-white/10 p-4 select-none">
+                                    <p class="text-[10px] font-mono-code uppercase tracking-widest text-amber-400 mb-2">VPN & Device Management</p>
+                                    <div class="bg-[#15161B] border border-white/10 rounded-xl p-3 text-left space-y-2.5">
+                                        <div class="border-b border-white/10 pb-2">
+                                            <p class="text-[11px] font-bold text-white">iPhone Distribution: Public Enterprise</p>
+                                            <p class="text-[10px] text-rose-400 font-semibold mt-0.5">Untrusted / Tidak Terverifikasi</p>
+                                        </div>
+                                        <div class="flex items-center justify-between text-xs">
+                                            <span class="text-zinc-200 font-semibold">Custom App / Game</span>
+                                            <span class="text-rose-400 font-mono-code text-[11px]">Tidak Terverifikasi</span>
+                                        </div>
+                                        <div class="flex items-center justify-between text-xs">
+                                            <span class="text-zinc-200 font-semibold">ESign</span>
+                                            <span class="text-rose-400 font-mono-code text-[11px]">Tidak Terverifikasi</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 flex items-center justify-between gap-2">
+                                <p id="slide-caption" class="text-xs text-zinc-300 font-medium">1/3 — Unable to Install "ESign" saat sertifikat gagal diverifikasi.</p>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" onclick="event.stopPropagation(); goToSlide(0);" id="sdot-0" class="w-6 h-1.5 rounded-full bg-[#E8C966] transition-all"></button>
+                                    <button type="button" onclick="event.stopPropagation(); goToSlide(1);" id="sdot-1" class="w-2 h-1.5 rounded-full bg-white/20 transition-all"></button>
+                                    <button type="button" onclick="event.stopPropagation(); goToSlide(2);" id="sdot-2" class="w-2 h-1.5 rounded-full bg-white/20 transition-all"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GTA 5 iOS & ANDROID SECTION ================= -->
+    <section id="gta-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-2 pb-6">
+        <div onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+            <div class="rainbow-card-inner p-5 sm:p-6">
+                <div class="card-content">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-white/[0.08]">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-300 font-mono-code text-[10px] font-bold uppercase tracking-wider">
+                                <i class="fas fa-fire mr-1"></i> Trending Port
+                            </span>
+                            <h2 data-i18n="gta-heading" class="text-base sm:text-lg font-extrabold text-white tracking-tight">GTA 5 — iOS & Android</h2>
+                        </div>
+                        <span data-i18n="gta-sub" class="text-[11px] font-mono-code text-sky-400 font-semibold">Gunakan Private Cert agar bebas revoke</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- GTA 5 IOS -->
+                        <div class="bg-[#0C0C0F]/90 border border-sky-400/35 rounded-2xl p-4 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-extrabold text-white flex items-center gap-2">
+                                    <i class="fab fa-apple text-sky-400"></i> GTA 5 iOS
+                                </span>
+                                <span class="text-[10px] font-mono-code text-sky-300 bg-sky-500/10 border border-sky-400/35 px-2 py-0.5 rounded">IPA + Data</span>
+                            </div>
+                            <div class="space-y-1.5 text-xs font-mono-code">
+                                <a href="https://tinyurl.com/3kjdc627" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/45 text-sky-300 transition">
+                                    <span class="font-bold text-white">IPA</span>
+                                    <span class="text-[11px] font-extrabold text-sky-400">DOWNLOAD IPA <i class="fas fa-arrow-up-right-from-square text-[10px] ml-1"></i></span>
+                                </a>
+
+                                <div class="pt-1.5">
+                                    <div class="flex items-center justify-between mb-1.5 px-1">
+                                        <span class="text-[11px] font-bold text-zinc-300">DATA 21GB</span>
+                                        <span class="text-[10px] font-bold text-sky-400">Pilih salah satu</span>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <a href="https://tinyurl.com/39pzzd2u" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/45 text-[11px] font-extrabold text-sky-400 transition">
+                                            <span>LINK 1</span> <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </a>
+                                        <a href="https://tinyurl.com/mtbc6ekn" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/45 text-[11px] font-extrabold text-sky-400 transition">
+                                            <span>LINK 2</span> <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </a>
+                                        <a href="https://tinyurl.com/26mvb6px" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/45 text-[11px] font-extrabold text-sky-400 transition">
+                                            <span>LINK 3</span> <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </a>
+                                    </div>
+                                    <p class="text-[10px] text-zinc-400 leading-relaxed mt-2 px-1">
+                                        <span class="text-sky-400 font-bold">*Info LINK 3:</span> File dipecah jadi <span class="text-zinc-200 font-semibold">5 Part</span> (lebih ringan diunduh). Wajib download kelima part-nya, lalu ekstrak <span class="text-zinc-200 font-semibold">Part 1</span> saja agar otomatis tergabung.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- GTA 5 ANDROID -->
+                        <div class="bg-[#0C0C0F]/90 border border-sky-400/35 rounded-2xl p-4 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-extrabold text-white flex items-center gap-2">
+                                    <i class="fab fa-android text-emerald-400"></i> GTA V Android
+                                </span>
+                                <span class="text-[10px] font-mono-code text-sky-300 bg-sky-500/10 border border-sky-400/35 px-2 py-0.5 rounded">APK + Data</span>
+                            </div>
+                            <div class="space-y-2 text-xs font-mono-code">
+                                <a href="https://tinyurl.com/3w4ntykw" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/45 text-sky-300 transition">
+                                    <span class="font-bold text-white">APK</span>
+                                    <span class="text-[11px] font-extrabold text-sky-400">DOWNLOAD APK <i class="fas fa-arrow-up-right-from-square text-[10px] ml-1"></i></span>
+                                </a>
+
+                                <div class="pt-1">
+                                    <div class="flex items-center justify-between mb-1.5 px-1">
+                                        <span class="text-[11px] font-bold text-zinc-300">DATA 63GB</span>
+                                        <span class="text-[10px] font-bold text-sky-400">Pilih salah satu</span>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <a href="https://tinyurl.com/37jucmnr" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/45 text-[11px] font-extrabold text-sky-400 transition">
+                                            <span>LINK 1</span> <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </a>
+                                        <a href="https://tinyurl.com/4u4x25x3" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/45 text-[11px] font-extrabold text-sky-400 transition">
+                                            <span>LINK 2</span> <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </a>
+                                        <a href="https://tinyurl.com/2j2s5mfy" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/45 text-[11px] font-extrabold text-sky-400 transition">
+                                            <span>LINK 3</span> <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="pt-1">
+                                    <div class="flex items-center justify-between mb-1.5 px-1">
+                                        <span class="text-[11px] font-bold text-zinc-300">DATA 34GB</span>
+                                        <span class="text-[10px] font-bold text-sky-400">Pilih salah satu</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-1.5">
+                                        <a href="https://tinyurl.com/ycxarua3" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/45 text-[11px] font-extrabold text-sky-400 transition">
+                                            <span>LINK 1</span> <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </a>
+                                        <a href="https://tinyurl.com/285rxdry" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/45 text-[11px] font-extrabold text-sky-400 transition">
+                                            <span>LINK 2</span> <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= EDUKASI ================= -->
+    <section id="about-cert" class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <p data-i18n="edu-eyebrow" class="text-[11px] font-mono-code uppercase tracking-widest text-[#D4AF37] mb-1.5">Pahami Sebelum Membeli</p>
+            <h2 data-i18n="edu-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Apa Itu iOS Certificate & Kenapa Harus Privat?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-6 space-y-3">
+                    <div class="card-content space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center text-cyan-300">
+                            <i class="fas fa-key text-sm"></i>
+                        </div>
+                        <h3 data-i18n="edu-1-title" class="text-base font-bold text-white">Apa Itu iOS Cert & Kegunaannya?</h3>
+                        <p data-i18n="edu-1-desc" class="text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+                            <strong class="text-zinc-200">iOS Certificate (Cert)</strong> adalah lisensi resmi dari Apple Developer yang didaftarkan khusus ke nomor <span class="kw-gold font-mono-code text-[11px]">UDID</span> iPhone/iPad kamu. Fungsinya sebagai izin agar perangkat bisa menginstal aplikasi modifikasi (<span class="kw-cyan font-mono-code text-[11px]">.ipa</span>) dari luar App Store secara langsung tanpa komputer.
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-zinc-300 pt-1">
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-cyan-400 text-[10px]"></i> <span data-i18n="edu-1-pt1">Bebas pasang YouTube++, Spotify++, WA Watusi, CapCut Pro</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-cyan-400 text-[10px]"></i> <span data-i18n="edu-1-pt2">Clone aplikasi & game langsung dari iPhone/iPad</span></li>
+                            <li class="flex items-center gap-2"><i class="fas fa-check text-cyan-400 text-[10px]"></i> <span data-i18n="edu-1-pt3">100% tanpa PC & tanpa perlu login Apple ID orang lain</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-6 space-y-3">
+                    <div class="card-content space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/45 flex items-center justify-center text-rose-300">
+                            <i class="fas fa-triangle-exclamation text-sm"></i>
+                        </div>
+                        <h3 data-i18n="edu-2-title" class="text-base font-bold text-white">Kenapa Free Cert + DNS Tidak Cocok Jangka Panjang?</h3>
+                        <p data-i18n="edu-2-desc" class="text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+                            Sertifikat gratisan publik yang diakali dengan <span class="kw-rose text-[11px]">DNS Anti-Revoke</span> sifatnya hanya <span class="kw-amber text-[11px]">sementara</span>. Begitu DNS terputus, perangkat di-restart, atau Apple mencabut sertifikat publiknya, muncul peringatan <em>Unable to Install</em> atau <em>Tidak Terverifikasi</em> sehingga aplikasi macet dan data rawan hilang.
+                        </p>
+                        <div class="bg-[#0C0C0F] border border-[#E8C966]/35 rounded-xl p-3 text-xs text-zinc-300">
+                            <span data-i18n="edu-2-sol"><strong class="text-[#E8C966]">Jangka Panjang:</strong> Membeli <strong class="text-white">iBaal CERT</strong> mendaftarkan UDID khusus perangkatmu sehingga jauh lebih stabil untuk pemakaian jangka panjang tanpa bergantung pada trik DNS.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-6 space-y-3">
+                    <div class="bypass-lock-bg" aria-hidden="true">
+                        <i class="fas fa-lock text-6xl text-[#E8C966] absolute top-4 right-5 -rotate-12"></i>
+                        <i class="fab fa-apple text-6xl text-[#E8C966] absolute bottom-6 left-4 rotate-12"></i>
+                        <i class="fas fa-shield-halved text-5xl text-[#E8C966] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></i>
+                        <i class="fas fa-key text-4xl text-[#E8C966] absolute bottom-4 right-8 rotate-45"></i>
+                    </div>
+
+                    <div class="card-content space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/45 flex items-center justify-center text-amber-300">
+                            <i class="fas fa-lock text-sm"></i>
+                        </div>
+                        <h3 data-i18n="edu-3-title" class="text-base font-bold text-white">Perhatian Khusus Bypass Device</h3>
+                        <p data-i18n="edu-3-desc" class="text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+                            Perangkat <span class="kw-amber text-[11px]">Bypass</span> (eks-kunci iCloud) <span class="kw-rose text-[11px]">tidak bisa memakai sertifikat gratisan</span> maupun <span class="kw-rose text-[11px]">sideload pakai komputer / PC</span> (seperti AltStore, Sideloadly, atau 3uTools).
+                        </p>
+                        <div class="bg-[#0C0C0F]/90 border border-amber-400/30 rounded-xl p-3 text-xs text-zinc-300">
+                            <span data-i18n="edu-3-sol"><strong class="text-[#E8C966]">Wajib Private Cert Bypass:</strong> Gunakan paket <span class="kw-amber text-[11px]">Bypass Device</span> agar perangkat bisa menginstal & menjalankan aplikasi mod tanpa kendala.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PRICING SECTION ================= -->
+    <section id="packages" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <p data-i18n="pkg-eyebrow" class="text-[11px] font-mono-code uppercase tracking-widest text-[#D4AF37] mb-1.5">Pricing & Warranty Tiers</p>
+            <h2 data-i18n="pkg-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-5">Pilih Paket Sesuai Perangkat</h2>
+
+            <div class="flex flex-col items-center justify-center gap-2">
+                <div class="inline-flex bg-[#131317] p-1 rounded-xl border border-white/10 shadow-inner">
+                    <button id="btn-normal" onclick="setDeviceType('Normal')" class="px-5 py-2.5 rounded-lg text-xs font-bold bg-[#D4AF37] text-black transition">
+                        <span data-i18n="normal-device">Normal Device</span>
+                    </button>
+                    <button id="btn-bypass" onclick="setDeviceType('Bypass')" class="px-5 py-2.5 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition flex items-center gap-1.5">
+                        <span data-i18n="bypass-device">Bypass Device</span>
+                        <span onclick="event.stopPropagation(); showBypassInfo();" class="w-4 h-4 rounded-full bg-white/10 text-[10px] inline-flex items-center justify-center text-zinc-300 hover:bg-white/20" title="Info Bypass Device">?</span>
+                    </button>
+                </div>
+                <p id="bypass-note" class="hidden text-[11px] text-[#E8C966]">
+                    *<span class="kw-amber">Bypass device</span> tidak bisa pakai <span class="kw-rose">free cert</span> maupun sideload via <span class="kw-rose">PC / komputer</span>.
+                </p>
+                <p data-i18n="tap-card-hint" class="text-[11px] text-zinc-500">
+                    Tekan kartu paket untuk menghentikan animasi warna berjalan di pinggirannya.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- 1. RECOMMENDED -->
+            <div id="card-recommended" onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-6 flex flex-col justify-between">
+                    <div class="pkg-mod-bg" aria-hidden="true">
+                        <i class="fab fa-youtube text-5xl text-rose-400 absolute top-4 right-5 -rotate-12"></i>
+                        <i class="fab fa-spotify text-5xl text-emerald-400 absolute top-28 left-4 rotate-12"></i>
+                        <i class="fab fa-whatsapp text-5xl text-green-400 absolute bottom-24 right-6 rotate-6"></i>
+                        <span class="font-mono-code font-black text-xl text-[#E8C966] absolute top-16 left-1/2 -rotate-6">ESign</span>
+                        <span class="font-mono-code font-black text-xl text-sky-400 absolute bottom-10 left-6 -rotate-12">KSign</span>
+                    </div>
+
+                    <div class="card-content">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-mono-code uppercase tracking-wider text-cyan-300 font-bold">Recommended</span>
+                            <span data-i18n="badge-popular" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/45">Paling Laris</span>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="flex items-baseline gap-2">
+                                <span id="price-recommended" class="text-3xl font-extrabold text-white font-mono-code tracking-tight">120K / $7</span>
+                                <span data-i18n="per-year" class="text-xs text-zinc-500">/ 1 tahun</span>
+                            </div>
+                            <p data-i18n="rec-warranty" class="text-xs text-emerald-400 font-semibold mt-1.5">
+                                <i class="fas fa-shield-halved mr-1"></i> Garansi 3 Bulan (1x Free Replace)
+                            </p>
+                        </div>
+
+                        <div class="h-px bg-white/[0.08] my-4"></div>
+
+                        <ul class="space-y-3 text-xs sm:text-[13px] text-zinc-300 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-cyan-400 mt-0.5 text-xs"></i>
+                                <span data-i18n="feat-active">Masa aktif sertifikat hingga 1 tahun</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-cyan-400 mt-0.5 text-xs"></i>
+                                <span data-i18n="feat-signers">Support <span class="kw-cyan text-[11px]">App Installer</span> ESign, KSign, Scarlet, GBox & LCSign</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-cyan-400 mt-0.5 text-xs"></i>
+                                <span data-i18n="feat-mods">YouTube++, Spotify++, WhatsApp++ & .ipa</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-cyan-400 mt-0.5 text-xs"></i>
+                                <span data-i18n="feat-nopc">Instalasi langsung tanpa PC / komputer</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card-content grid grid-cols-2 gap-2.5 pt-2">
+                        <a href="#" onclick="event.stopPropagation()" class="wa-link-wa btn-wa-vivid py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fab fa-whatsapp text-emerald-300"></i> WhatsApp
+                        </a>
+                        <a href="#" onclick="event.stopPropagation()" class="wa-link-tele btn-tele-vivid py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fab fa-telegram-plane text-sky-300"></i> Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. VIP -->
+            <div id="card-vip" onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-6 flex flex-col justify-between">
+                    <div class="pkg-mod-bg" aria-hidden="true">
+                        <i class="fab fa-youtube text-5xl text-rose-400 absolute top-5 right-4 rotate-12"></i>
+                        <i class="fab fa-spotify text-5xl text-emerald-400 absolute top-32 left-5 -rotate-12"></i>
+                        <i class="fab fa-whatsapp text-5xl text-green-400 absolute bottom-20 right-5 -rotate-6"></i>
+                        <span class="font-mono-code font-black text-xl text-[#E8C966] absolute top-16 left-12 rotate-6">ESign</span>
+                        <span class="font-mono-code font-black text-xl text-sky-400 absolute bottom-10 right-14 rotate-12">KSign</span>
+                    </div>
+
+                    <div class="card-content">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-mono-code uppercase tracking-wider text-blue-300 font-bold">VIP</span>
+                            <span data-i18n="badge-bonus" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-200 border border-blue-400/45">+ CapCut Pro</span>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="flex items-baseline gap-2">
+                                <span id="price-vip" class="text-3xl font-extrabold text-white font-mono-code tracking-tight">150K / $8</span>
+                                <span data-i18n="per-year" class="text-xs text-zinc-500">/ 1 tahun</span>
+                            </div>
+                            <p data-i18n="vip-warranty" class="text-xs text-emerald-400 font-semibold mt-1.5">
+                                <i class="fas fa-shield-halved mr-1"></i> Garansi 5 Bulan (1x Free Replace)
+                            </p>
+                        </div>
+
+                        <div class="h-px bg-white/[0.08] my-4"></div>
+
+                        <div class="bg-[#0C0C0F]/90 border border-blue-400/30 rounded-xl p-3 mb-4">
+                            <p data-i18n="cc-bonus-label" class="text-[11px] font-bold text-blue-300 mb-1.5">Bonus CapCut Pro — Support iOS:</p>
+                            <div class="flex flex-wrap gap-1.5 font-mono-code text-[10px] text-zinc-300">
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/10">17.0 – 17.7.1</span>
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/10">18.0 – 18.7.1</span>
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/10">26.0 – 26.7.2</span>
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/10">27.0 – 27.2.1</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-xs sm:text-[13px] text-zinc-300 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-blue-400 mt-0.5 text-xs"></i>
+                                <span data-i18n="feat-active">Masa aktif sertifikat hingga 1 tahun</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-blue-400 mt-0.5 text-xs"></i>
+                                <span data-i18n="feat-signers">Support <span class="kw-cyan text-[11px]">App Installer</span> ESign, KSign, Scarlet, GBox & LCSign</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-blue-400 mt-0.5 text-xs"></i>
+                                <span data-i18n="feat-mods">YouTube++, Spotify++, WhatsApp++ & .ipa</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card-content grid grid-cols-2 gap-2.5 pt-2">
+                        <a href="#" onclick="event.stopPropagation()" class="wa-link-wa btn-wa-vivid py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fab fa-whatsapp text-emerald-300"></i> WhatsApp
+                        </a>
+                        <a href="#" onclick="event.stopPropagation()" class="wa-link-tele btn-tele-vivid py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fab fa-telegram-plane text-sky-300"></i> Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. VIP PRO -->
+            <div id="card-vippro" onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-6 flex flex-col justify-between">
+                    <div class="pkg-mod-bg" aria-hidden="true">
+                        <i class="fab fa-youtube text-5xl text-rose-400 absolute top-5 right-5 -rotate-6"></i>
+                        <i class="fab fa-spotify text-5xl text-emerald-400 absolute top-36 left-4 rotate-12"></i>
+                        <i class="fab fa-whatsapp text-5xl text-green-400 absolute bottom-24 right-4 rotate-12"></i>
+                        <span class="font-mono-code font-black text-xl text-[#E8C966] absolute top-14 left-10 -rotate-12">ESign</span>
+                        <span class="font-mono-code font-black text-xl text-sky-400 absolute bottom-12 left-8 rotate-6">KSign</span>
+                    </div>
+
+                    <div class="card-content">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="text-xs font-mono-code uppercase tracking-wider text-pink-300 font-bold">VIP Pro</span>
+                            <span data-i18n="badge-full" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-200 border border-pink-400/55">Full 1-Year Protection</span>
+                        </div>
+
+                        <div class="mb-5">
+                            <div class="flex items-baseline gap-2">
+                                <span id="price-vippro" class="text-3xl font-extrabold text-white font-mono-code tracking-tight">330K / $19</span>
+                                <span data-i18n="per-year" class="text-xs text-zinc-400">/ 1 tahun</span>
+                            </div>
+                            <p data-i18n="vippro-warranty" class="text-xs text-emerald-400 font-semibold mt-1.5">
+                                <i class="fas fa-crown mr-1"></i> Garansi 1 Tahun Penuh (1x Free Replace)
+                            </p>
+                        </div>
+
+                        <div class="h-px bg-white/[0.08] my-4"></div>
+
+                        <div class="bg-[#0C0C0F]/90 border border-pink-400/35 rounded-xl p-3 mb-4 space-y-2">
+                            <div>
+                                <p data-i18n="cc-bonus-label" class="text-[11px] font-bold text-pink-300 mb-1.5">Bonus CapCut Pro — Support iOS:</p>
+                                <div class="flex flex-wrap gap-1.5 font-mono-code text-[10px] text-zinc-200">
+                                    <span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10">17.0 – 17.7.1</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10">18.0 – 18.7.1</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10">26.0 – 26.7.2</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10">27.0 – 27.2.1</span>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[11px]">
+                                <span data-i18n="vippro-apps" class="font-bold text-white">+ Akses 1000+ Custom Apps</span>
+                                <span class="font-mono-code text-[10px] text-pink-300">Priority</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-xs sm:text-[13px] text-zinc-200 mb-6">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-pink-400 mt-0.5 text-xs"></i>
+                                <span data-i18n="feat-full-protect">Proteksi garansi sepanjang tahun (<span class="kw-cyan text-[11px]">1x Free Replace</span>)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-pink-400 mt-0.5 text-xs"></i>
+                                <span data-i18n="feat-signers">Support <span class="kw-cyan text-[11px]">App Installer</span> ESign, KSign, Scarlet, GBox & LCSign</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fas fa-check text-pink-400 mt-0.5 text-xs"></i>
+                                <span data-i18n="feat-mods">YouTube++, Spotify++, WhatsApp++ & .ipa</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card-content grid grid-cols-2 gap-2.5 pt-2">
+                        <a href="#" onclick="event.stopPropagation()" class="wa-link-wa btn-wa-vivid py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fab fa-whatsapp text-emerald-300"></i> WhatsApp
+                        </a>
+                        <a href="#" onclick="event.stopPropagation()" class="wa-link-tele btn-tele-vivid py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                            <i class="fab fa-telegram-plane text-sky-300"></i> Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secondary Specialized Services -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+            <!-- 4. JAILBREAK SET UP -->
+            <div id="card-jailbreak" onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-6 flex flex-col justify-between text-center">
+                    <div class="card-content space-y-3">
+                        <div class="flex items-center justify-center gap-2">
+                            <span data-i18n="spec-tag" class="text-[10px] font-mono-code uppercase tracking-wider px-2.5 py-0.5 rounded bg-purple-500/15 text-purple-200 border border-purple-400/45">iOS Setup</span>
+                            <h3 data-i18n="jb-title" class="text-base font-bold text-white">Jailbreak Set up</h3>
+                        </div>
+
+                        <p data-i18n="jb-desc" class="text-xs text-zinc-400 leading-relaxed max-w-md mx-auto">
+                            Panduan dan pendampingan penuh setup Jailbreak (Dopamine 3.0 / tweak) sesuai dukungan iOS perangkat:
+                        </p>
+
+                        <div class="bg-[#0C0C0E]/90 border border-purple-400/30 rounded-xl p-3 text-left space-y-1.5 text-[11px] max-w-md mx-auto">
+                            <div class="flex items-center justify-between gap-2 border-b border-white/[0.06] pb-1.5">
+                                <span class="font-bold text-zinc-200">A9–A11 (iPhone 6s, 7, 8, X)</span>
+                                <span class="font-mono-code text-emerald-400 font-semibold">iOS 15.0 – 18.7.1</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 border-b border-white/[0.06] pb-1.5">
+                                <span class="font-bold text-zinc-200">A12–A13 (XS, XR, 11 Series)</span>
+                                <span class="font-mono-code text-[#E8C966] font-semibold">iOS 15–18.7.1 & 26.0 - 26.0.1</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-zinc-200">A14–A17 (iPhone 12 s.d. 15 Pro)</span>
+                                <span class="font-mono-code text-sky-400 font-semibold">iOS 15.0 – 17.3.1</span>
+                            </div>
+                        </div>
+
+                        <p data-i18n="spec-price" class="text-sm font-mono-code font-bold text-purple-300">PM / Hubungi Admin</p>
+                    </div>
+
+                    <div class="card-content flex items-center justify-center gap-3 mt-5 pt-4 border-t border-white/[0.07]">
+                        <a href="#" onclick="event.stopPropagation()" class="wa-link-wa btn-wa-vivid px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 min-w-[130px]">
+                            <i class="fab fa-whatsapp text-emerald-300"></i> WhatsApp
+                        </a>
+                        <a href="#" onclick="event.stopPropagation()" class="wa-link-tele btn-tele-vivid px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 min-w-[130px]">
+                            <i class="fab fa-telegram-plane text-sky-300"></i> Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. NETWORK / UNBLOCK IMEI VIP -->
+            <div id="card-imei" onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-6 flex flex-col justify-between text-center">
+                    <div class="imei-network-bg" aria-hidden="true">
+                        <i class="fas fa-tower-broadcast text-7xl text-amber-400 absolute top-4 right-5 -rotate-12"></i>
+                        <i class="fas fa-signal text-7xl text-amber-400 absolute bottom-6 left-5 rotate-6"></i>
+                        <i class="fas fa-wifi text-6xl text-amber-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></i>
+                        <i class="fas fa-sim-card text-5xl text-amber-400 absolute bottom-8 right-8 rotate-12"></i>
+                    </div>
+
+                    <div class="card-content space-y-2.5">
+                        <div class="flex items-center justify-center gap-2">
+                            <span class="text-[10px] font-mono-code uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/50 font-bold">All Operator</span>
+                            <h3 data-i18n="imei-title" class="text-base font-bold text-white">Network / Unblock IMEI VIP</h3>
+                        </div>
+                        <p data-i18n="imei-desc" class="text-xs text-zinc-400 leading-relaxed max-w-md mx-auto">
+                            Layanan aktivasi sinyal jaringan semua operator untuk perangkat terdaftar. Cukup kirimkan screenshot <span class="kw-amber font-mono-code text-[11px]">*#06#</span>, estimasi proses 1x24 jam.
+                        </p>
+                        <div class="flex items-center justify-center gap-2.5">
+                            <span class="text-base font-mono-code font-extrabold text-white">200K / $11</span>
+                            <span data-i18n="imei-duration" class="text-[11px] text-amber-300">• Aktif 3 Bulan</span>
+                        </div>
+                    </div>
+
+                    <div class="card-content flex items-center justify-center gap-3 mt-5 pt-4 border-t border-white/[0.07]">
+                        <a href="#" onclick="event.stopPropagation()" class="wa-link-wa btn-wa-vivid px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 min-w-[130px]">
+                            <i class="fab fa-whatsapp text-emerald-300"></i> WhatsApp
+                        </a>
+                        <a href="#" onclick="event.stopPropagation()" class="wa-link-tele btn-tele-vivid px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 min-w-[130px]">
+                            <i class="fab fa-telegram-plane text-sky-300"></i> Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SUPPORTED SIGNERS & WARRANTY + ORDER FLOW ================= -->
+    <section id="compatibility" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <div onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+            <div class="rainbow-card-inner p-6 sm:p-8 text-center">
+                <div class="card-content max-w-2xl mx-auto space-y-3 mb-6">
+                    <p data-i18n="compat-eyebrow" class="text-[11px] font-mono-code uppercase tracking-widest text-[#D4AF37]">Ecosystem & App Installers</p>
+                    <h2 data-i18n="compat-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Support Berbagai <span class="kw-cyan text-base sm:text-lg">App Installer</span> Populer di iPhone & iPad</h2>
+                    <p data-i18n="compat-desc" class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        Setiap sertifikat dilengkapi file <span class="kw-gold font-mono-code text-xs">.p12</span> dan <span class="kw-gold font-mono-code text-xs">.mobileprovision</span> privat yang siap diimpor langsung di iOS 15 hingga iOS 27+:
+                    </p>
+                </div>
+
+                <div class="card-content flex flex-wrap items-center justify-center gap-2.5">
+                    <span class="px-4 py-2.5 rounded-xl bg-cyan-500/10 border border-cyan-400/60 text-xs font-mono-code font-bold text-cyan-200 inline-flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span> ESign
+                    </span>
+                    <span class="px-4 py-2.5 rounded-xl bg-sky-500/10 border border-sky-400/60 text-xs font-mono-code font-bold text-sky-200 inline-flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-sky-400"></span> KSign
+                    </span>
+                    <span class="px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-400/60 text-xs font-mono-code font-bold text-rose-200 inline-flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-rose-400"></span> Scarlet
+                    </span>
+                    <span class="px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/60 text-xs font-mono-code font-bold text-emerald-200 inline-flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> GBox
+                    </span>
+                    <span class="px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-400/65 text-xs font-mono-code font-bold text-amber-200 inline-flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span> LCSign
+                    </span>
+                    <span class="px-4 py-2.5 rounded-xl bg-purple-500/10 border border-purple-400/60 text-xs font-mono-code font-bold text-purple-200 inline-flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-purple-400"></span> Feather
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="warranty-highlight-card p-6 sm:p-7 space-y-4 h-full">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-300">
+                                <i class="fas fa-shield-halved text-sm"></i>
+                            </div>
+                            <h2 data-i18n="war-title" class="text-lg font-extrabold text-white">Ketentuan Garansi (1x Free Replace)</h2>
+                        </div>
+                        <span class="text-[10px] font-mono-code uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-bold">Wajib Baca</span>
+                    </div>
+
+                    <ul class="space-y-3 text-xs sm:text-[13px] text-emerald-50/90 leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <span class="font-mono-code text-emerald-400 font-bold">01.</span>
+                            <span data-i18n="war-1">Setiap paket sertifikat mencakup <span class="kw-cyan text-[11px]">1x Free Replace</span> apabila terjadi <em>revoke</em> dari server pusat Apple selama masa garansi aktif (<strong class="text-white">3 Bulan, 5 Bulan, atau 1 Tahun</strong>).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="font-mono-code text-emerald-400 font-bold">02.</span>
+                            <span data-i18n="war-2">Garansi terikat secara permanen pada <span class="kw-gold font-mono-code text-[11px]">1 UDID</span> yang didaftarkan saat pembelian (tidak dapat dipindahkan ke perangkat lain).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="font-mono-code text-emerald-400 font-bold">03.</span>
+                            <span data-i18n="war-3">Waktu penerbitan sertifikat pengganti mengikuti kebijakan antrean provider utama serta masa tunggu (<em>cooldown</em>) sistem Apple apabila berlaku pada UDID terkait.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                    <div class="card-content space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/45 flex items-center justify-center text-[#E8C966]">
+                                <i class="fas fa-receipt text-sm"></i>
+                            </div>
+                            <h2 data-i18n="ord-title" class="text-lg font-extrabold text-white">Alur Pemesanan & Pembayaran</h2>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5 text-center">
+                            <div class="bg-[#0C0C0F] border border-[#D4AF37]/30 rounded-xl p-3">
+                                <span class="font-mono-code text-[10px] text-[#D4AF37] font-bold block mb-1">1</span>
+                                <p data-i18n="step-pay" class="text-xs font-bold text-white">Bayar</p>
+                                <p data-i18n="step-pay-sub" class="text-[10px] text-zinc-400 mt-0.5">Konfirmasi order</p>
+                            </div>
+                            <div class="bg-[#0C0C0F] border border-cyan-400/30 rounded-xl p-3">
+                                <span class="font-mono-code text-[10px] text-cyan-300 font-bold block mb-1">2</span>
+                                <p data-i18n="step-udid" class="text-xs font-bold text-white">Kirim UDID</p>
+                                <p data-i18n="step-udid-sub" class="text-[10px] text-zinc-400 mt-0.5">Cek via udid.tech</p>
+                            </div>
+                            <div class="bg-[#0C0C0F] border border-emerald-400/40 rounded-xl p-3">
+                                <span class="font-mono-code text-[10px] text-emerald-400 font-bold block mb-1">3</span>
+                                <p data-i18n="step-guide" class="text-xs font-bold text-white">Guide 🙌🙌</p>
+                                <p data-i18n="step-guide-sub" class="text-[10px] text-emerald-300 mt-0.5">File & panduan</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-content pt-3 border-t border-white/[0.07]">
+                        <p data-i18n="pay-label" class="text-[11px] font-mono-code uppercase tracking-wider text-zinc-400 mb-2">Metode Pembayaran Tersedia:</p>
+                        <div class="flex flex-wrap gap-1.5 font-mono-code text-[10px] font-semibold text-zinc-200">
+                            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/15">QRIS</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/15">Bank Transfer</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/15">E-Wallet</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/15">PayPal</span>
+                            <span class="kw-gold">Crypto (USDT / BTC / SOL)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FAQ SECTION (CLICK TO EXPAND / ACCORDION) ================= -->
+    <section id="faq" class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <div class="mb-6">
+            <p class="text-[11px] font-mono-code uppercase tracking-widest text-[#D4AF37] mb-1">Support & Information</p>
+            <h2 data-i18n="faq-heading" class="text-2xl font-extrabold text-white tracking-tight">Pertanyaan Umum (FAQ)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
+            <div onclick="toggleFaq(this)" class="rainbow-border-card cursor-pointer select-none">
+                <div class="rainbow-card-inner p-4">
+                    <div class="card-content flex items-center justify-between gap-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-[#D4AF37]/15 text-[#E8C966] border border-[#D4AF37]/35 shrink-0 mt-0.5">01</span>
+                            <h3 data-i18n="faq-q1" class="text-xs sm:text-sm font-extrabold text-white">Bagaimana cara mengetahui UDID perangkat saya?</h3>
+                        </div>
+                        <i class="fas fa-chevron-down text-xs text-zinc-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </div>
+                    <p data-i18n="faq-a1" class="faq-answer hidden card-content text-xs text-zinc-300 leading-relaxed mt-3 pt-2.5 border-t border-white/[0.08]">
+                        Buka Safari di iPhone/iPad kamu lalu kunjungi <span class="kw-gold font-mono-code text-[11px]">udid.tech</span> dan ikuti langkah pemasangan profil untuk menyalin nomor UDID, atau hubungi admin untuk panduan langsung.
+                    </p>
+                </div>
+            </div>
+
+            <div onclick="toggleFaq(this)" class="rainbow-border-card cursor-pointer select-none">
+                <div class="rainbow-card-inner p-4">
+                    <div class="card-content flex items-center justify-between gap-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-[#D4AF37]/15 text-[#E8C966] border border-[#D4AF37]/35 shrink-0 mt-0.5">02</span>
+                            <h3 data-i18n="faq-q2" class="text-xs sm:text-sm font-extrabold text-white">Apakah proses ini membutuhkan akses Apple ID / iCloud?</h3>
+                        </div>
+                        <i class="fas fa-chevron-down text-xs text-zinc-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </div>
+                    <p data-i18n="faq-a2" class="faq-answer hidden card-content text-xs text-zinc-300 leading-relaxed mt-3 pt-2.5 border-t border-white/[0.08]">
+                        Tidak sama sekali. Kami hanya membutuhkan teks nomor <span class="kw-gold font-mono-code text-[11px]">UDID</span> perangkat kamu. Akun Apple ID dan data iCloud kamu tetap 100% privat dan aman.
+                    </p>
+                </div>
+            </div>
+
+            <div onclick="toggleFaq(this)" class="rainbow-border-card cursor-pointer select-none">
+                <div class="rainbow-card-inner p-4">
+                    <div class="card-content flex items-center justify-between gap-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-400/35 shrink-0 mt-0.5">03</span>
+                            <h3 data-i18n="faq-q3" class="text-xs sm:text-sm font-extrabold text-white">Kenapa tidak disarankan memakai Free Cert + DNS?</h3>
+                        </div>
+                        <i class="fas fa-chevron-down text-xs text-zinc-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </div>
+                    <p data-i18n="faq-a3" class="faq-answer hidden card-content text-xs text-zinc-300 leading-relaxed mt-3 pt-2.5 border-t border-white/[0.08]">
+                        <span class="kw-rose text-[11px]">Free Cert</span> + <span class="kw-rose text-[11px]">DNS</span> hanya bersifat sementara dan mudah terblokir Apple. iBaal CERT terdaftar resmi di UDID sehingga cocok untuk pemakaian jangka panjang.
+                    </p>
+                </div>
+            </div>
+
+            <div onclick="toggleFaq(this)" class="rainbow-border-card cursor-pointer select-none">
+                <div class="rainbow-card-inner p-4">
+                    <div class="card-content flex items-center justify-between gap-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/35 shrink-0 mt-0.5">04</span>
+                            <h3 data-i18n="faq-q4" class="text-xs sm:text-sm font-extrabold text-white">Apakah perangkat Bypass bisa pakai Free Cert atau PC?</h3>
+                        </div>
+                        <i class="fas fa-chevron-down text-xs text-zinc-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </div>
+                    <p data-i18n="faq-a4" class="faq-answer hidden card-content text-xs text-zinc-300 leading-relaxed mt-3 pt-2.5 border-t border-white/[0.08]">
+                        Perangkat <span class="kw-amber text-[11px]">Bypass</span> <span class="kw-rose text-[11px]">tidak bisa memakai free cert maupun sideload pakai komputer / PC</span>, sehingga wajib menggunakan slot <span class="kw-amber text-[11px]">Bypass Device</span>.
+                    </p>
+                </div>
+            </div>
+
+            <div onclick="toggleFaq(this)" class="rainbow-border-card cursor-pointer select-none">
+                <div class="rainbow-card-inner p-4">
+                    <div class="card-content flex items-center justify-between gap-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/35 shrink-0 mt-0.5">05</span>
+                            <h3 data-i18n="faq-q5" class="text-xs sm:text-sm font-extrabold text-white">Bagaimana sistem garansi 1x Free Replace bekerja?</h3>
+                        </div>
+                        <i class="fas fa-chevron-down text-xs text-zinc-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </div>
+                    <p data-i18n="faq-a5" class="faq-answer hidden card-content text-xs text-zinc-300 leading-relaxed mt-3 pt-2.5 border-t border-white/[0.08]">
+                        Jika terjadi revoke selama masa garansi paket (3, 5, atau 12 bulan), kamu mendapat <span class="kw-cyan text-[11px]">1x Free Replace</span> untuk UDID yang sama sesuai antrean server pusat.
+                    </p>
+                </div>
+            </div>
+
+            <div onclick="toggleFaq(this)" class="rainbow-border-card cursor-pointer select-none">
+                <div class="rainbow-card-inner p-4">
+                    <div class="card-content flex items-center justify-between gap-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-[#D4AF37]/15 text-[#E8C966] border border-[#D4AF37]/35 shrink-0 mt-0.5">06</span>
+                            <h3 data-i18n="faq-q6" class="text-xs sm:text-sm font-extrabold text-white">Apa saja metode pembayaran yang tersedia?</h3>
+                        </div>
+                        <i class="fas fa-chevron-down text-xs text-zinc-400 transition-transform duration-200 faq-chevron shrink-0"></i>
+                    </div>
+                    <p data-i18n="faq-a6" class="faq-answer hidden card-content text-xs text-zinc-300 leading-relaxed mt-3 pt-2.5 border-t border-white/[0.08]">
+                        Mendukung QRIS, Transfer Bank, E-Wallet, PayPal, dan Crypto (<span class="kw-gold text-[11px]">USDT / BTC / SOL</span>).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CUSTOMER REVIEWS (NEWEST FIRST, WITH DATE & TIME, NO PRICE) ================= -->
+    <section id="reviews" class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+                <p class="text-[11px] font-mono-code uppercase tracking-widest text-[#D4AF37] mb-1">Urutan Terbaru di Atas • Discord, WhatsApp & Telegram</p>
+                <h2 data-i18n="rev-heading" class="text-2xl font-extrabold text-white tracking-tight">Catatan & Review Pembeli</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="filterReviews('all')" id="rev-filter-all" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#D4AF37] text-black transition">Semua</button>
+                <button type="button" onclick="filterReviews('Discord')" id="rev-filter-Discord" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white/[0.05] text-zinc-300 hover:text-white border border-white/10 transition">Discord</button>
+                <button type="button" onclick="filterReviews('WhatsApp')" id="rev-filter-WhatsApp" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white/[0.05] text-zinc-300 hover:text-white border border-white/10 transition">WhatsApp</button>
+                <button type="button" onclick="filterReviews('Telegram')" id="rev-filter-Telegram" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white/[0.05] text-zinc-300 hover:text-white border border-white/10 transition">Telegram</button>
+            </div>
+        </div>
+
+        <div id="reviews-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ================= ALIGNED 2x2 COMMUNITY & FOOTER SECTION ================= -->
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-14 border-t border-white/[0.08]">
+        <div class="mb-6 text-center">
+            <p class="text-[11px] font-mono-code uppercase tracking-widest text-[#D4AF37] mb-1">Community & Updates</p>
+            <h3 data-i18n="comm-title" class="text-lg font-extrabold text-white">Gabung Komunitas & Channel Resmi</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-4xl mx-auto mb-8">
+            <a href="https://chat.whatsapp.com/KQMXGaoYnIr6xEvpWd4Ir6?mode=gi_t" target="_blank" onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-4 flex items-center justify-between group">
+                    <div class="card-content flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-emerald-400 flex items-center justify-center shrink-0">
+                            <i class="fab fa-whatsapp text-base"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-mono-code uppercase text-emerald-400 font-bold">WhatsApp Group</p>
+                            <p class="text-xs font-bold text-white">Komunitas iPhone/JB</p>
+                        </div>
+                    </div>
+                    <i class="card-content fas fa-arrow-up-right-from-square text-[11px] text-zinc-500 group-hover:text-emerald-400 transition"></i>
+                </div>
+            </a>
+
+            <a href="https://t.me/sharingjailbreakindonesia" target="_blank" onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-4 flex items-center justify-between group">
+                    <div class="card-content flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/50 text-sky-400 flex items-center justify-center shrink-0">
+                            <i class="fab fa-telegram-plane text-base"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-mono-code uppercase text-sky-400 font-bold">Telegram Group</p>
+                            <p class="text-xs font-bold text-white">Sharing JB Indo</p>
+                        </div>
+                    </div>
+                    <i class="card-content fas fa-arrow-up-right-from-square text-[11px] text-zinc-500 group-hover:text-sky-400 transition"></i>
+                </div>
+            </a>
+
+            <a href="https://t.me/inim0d" target="_blank" onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-4 flex items-center justify-between group">
+                    <div class="card-content flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-pink-500/15 border border-pink-400/50 text-pink-300 flex items-center justify-center shrink-0">
+                            <i class="fas fa-cube text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-mono-code uppercase text-pink-300 font-bold">Telegram Channel</p>
+                            <p class="text-xs font-bold text-white">Update Custom Apps</p>
+                        </div>
+                    </div>
+                    <i class="card-content fas fa-arrow-up-right-from-square text-[11px] text-zinc-500 group-hover:text-pink-300 transition"></i>
+                </div>
+            </a>
+
+            <a href="https://t.me/inibreakbeat" target="_blank" onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                <div class="rainbow-card-inner p-4 flex items-center justify-between group">
+                    <div class="card-content flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-400/50 text-purple-300 flex items-center justify-center shrink-0">
+                            <i class="fas fa-headphones-alt text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-mono-code uppercase text-purple-300 font-bold">Music Channel</p>
+                            <p class="text-xs font-bold text-white">Ini Breakbeat</p>
+                        </div>
+                    </div>
+                    <i class="card-content fas fa-arrow-up-right-from-square text-[11px] text-zinc-500 group-hover:text-purple-300 transition"></i>
+                </div>
+            </a>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-white/[0.06] text-xs text-zinc-500">
+            <p class="font-bold text-zinc-300">iBaal <span class="gold-gradient-text">CERT STORE</span> — <span class="font-normal text-zinc-500">ibaal.my.id</span></p>
+            <p>WA: +62 853-5922-0642 • Telegram: @meugom</p>
+            <p>&copy; 2026 iBaal CERT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const dict = {
+            id: {
+                "nav-about": "Tentang Cert",
+                "nav-packages": "Paket & Harga",
+                "nav-compat": "App Installer",
+                "nav-faq": "FAQ",
+                "nav-reviews": "Review",
+                "hero-eyebrow": "Official 1-Year UDID Registration • No PC Required",
+                "hero-opening-caption": 'CAPEK DENGAN <span class="gold-gradient-text">CERT GRATISAN ?</span>',
+                "hero-subtitle": 'Daftarkan UDID iPhone/iPad kamu secara resmi untuk akses aplikasi kustom (<span class="kw-gold font-mono-code text-xs">.ipa</span>) tanpa PC, anti blokir dadakan, dan terlindungi garansi <span class="kw-cyan text-xs">1x Free Replace</span>.',
+                "hero-cta-primary": "Pilih Paket Sekarang",
+                "hero-cta-secondary": "Konsultasi Admin",
+                "metric-1": "Masa Aktif Sertifikat",
+                "metric-2": "Garansi Replace Resmi",
+                "metric-3": "App Installer Didukung",
+                "slider-badge": '<i class="fas fa-circle-exclamation mr-1"></i> Dampak Cert Gratisan',
+                "edu-eyebrow": "Pahami Sebelum Membeli",
+                "edu-title": "Apa Itu iOS Certificate & Kenapa Harus Privat?",
+                "edu-1-title": "Apa Itu iOS Cert & Kegunaannya?",
+                "edu-1-desc": '<strong class="text-zinc-200">iOS Certificate (Cert)</strong> adalah lisensi resmi dari Apple Developer yang didaftarkan khusus ke nomor <span class="kw-gold font-mono-code text-[11px]">UDID</span> iPhone/iPad kamu. Fungsinya sebagai izin agar perangkat bisa menginstal aplikasi modifikasi (<span class="kw-cyan font-mono-code text-[11px]">.ipa</span>) dari luar App Store secara langsung tanpa komputer.',
+                "edu-1-pt1": "Bebas pasang YouTube++, Spotify++, WA Watusi, CapCut Pro",
+                "edu-1-pt2": "Clone aplikasi & game langsung dari iPhone/iPad",
+                "edu-1-pt3": "100% tanpa PC & tanpa perlu login Apple ID orang lain",
+                "edu-2-title": "Kenapa Free Cert + DNS Tidak Cocok Jangka Panjang?",
+                "edu-2-desc": 'Sertifikat gratisan publik yang diakali dengan <span class="kw-rose text-[11px]">DNS Anti-Revoke</span> sifatnya hanya <span class="kw-amber text-[11px]">sementara</span>. Begitu DNS terputus, perangkat di-restart, atau Apple mencabut sertifikat publiknya, muncul peringatan <em>Unable to Install</em> atau <em>Tidak Terverifikasi</em> sehingga aplikasi macet dan data rawan hilang.',
+                "edu-2-sol": '<strong class="text-[#E8C966]">Jangka Panjang:</strong> Membeli <strong class="text-white">iBaal CERT</strong> mendaftarkan UDID khusus perangkatmu sehingga jauh lebih stabil untuk pemakaian jangka panjang tanpa bergantung pada trik DNS.',
+                "edu-3-title": "Perhatian Khusus Bypass Device",
+                "edu-3-desc": 'Perangkat <span class="kw-amber text-[11px]">Bypass</span> (eks-kunci iCloud) <span class="kw-rose text-[11px]">tidak bisa memakai sertifikat gratisan</span> maupun <span class="kw-rose text-[11px]">sideload pakai komputer / PC</span> (seperti AltStore, Sideloadly, atau 3uTools).',
+                "edu-3-sol": '<strong class="text-[#E8C966]">Wajib Private Cert Bypass:</strong> Gunakan paket <span class="kw-amber text-[11px]">Bypass Device</span> agar perangkat bisa menginstal & menjalankan aplikasi mod tanpa kendala.',
+                "pkg-eyebrow": "Pricing & Warranty Tiers",
+                "pkg-title": "Pilih Paket Sesuai Perangkat",
+                "normal-device": "Normal Device",
+                "bypass-device": "Bypass Device",
+                "tap-card-hint": "Tekan kartu paket untuk menghentikan animasi warna berjalan di pinggirannya.",
+                "badge-popular": "Paling Laris",
+                "badge-bonus": "+ CapCut Pro",
+                "badge-full": "Full 1-Year Protection",
+                "per-year": "/ 1 tahun",
+                "rec-warranty": '<i class="fas fa-shield-halved mr-1"></i> Garansi 3 Bulan (1x Free Replace)',
+                "vip-warranty": '<i class="fas fa-shield-halved mr-1"></i> Garansi 5 Bulan (1x Free Replace)',
+                "vippro-warranty": '<i class="fas fa-crown mr-1"></i> Garansi 1 Tahun Penuh (1x Free Replace)',
+                "cc-bonus-label": "Bonus CapCut Pro — Support iOS:",
+                "vippro-apps": "+ Akses 1000+ Custom Apps",
+                "feat-active": "Masa aktif sertifikat hingga 1 tahun",
+                "feat-signers": 'Support <span class="kw-cyan text-[11px]">App Installer</span> ESign, KSign, Scarlet, GBox & LCSign',
+                "feat-mods": "YouTube++, Spotify++, WhatsApp++ & .ipa",
+                "feat-nopc": "Instalasi langsung tanpa PC / komputer",
+                "feat-full-protect": 'Proteksi garansi sepanjang tahun (<span class="kw-cyan text-[11px]">1x Free Replace</span>)',
+                "spec-tag": "iOS Setup",
+                "spec-title": "Jailbreak Set up",
+                "jb-title": "Jailbreak Set up",
+                "jb-desc": "Panduan dan pendampingan penuh setup Jailbreak (Dopamine 3.0 / tweak) sesuai dukungan iOS perangkat:",
+                "spec-price": "PM / Hubungi Admin",
+                "imei-title": "Network / Unblock IMEI VIP",
+                "imei-desc": 'Layanan aktivasi sinyal jaringan semua operator untuk perangkat terdaftar. Cukup kirimkan screenshot <span class="kw-amber font-mono-code text-[11px]">*#06#</span>, estimasi proses 1x24 jam.',
+                "imei-duration": "• Aktif 3 Bulan",
+                "compat-eyebrow": "Ecosystem & App Installers",
+                "compat-title": 'Support Berbagai <span class="kw-cyan text-base sm:text-lg">App Installer</span> Populer di iPhone & iPad',
+                "compat-desc": 'Setiap sertifikat dilengkapi file <span class="kw-gold font-mono-code text-xs">.p12</span> dan <span class="kw-gold font-mono-code text-xs">.mobileprovision</span> privat yang siap diimpor langsung di iOS 15 hingga iOS 27+:',
+                "war-title": "Ketentuan Garansi (1x Free Replace)",
+                "war-1": 'Setiap paket sertifikat mencakup <span class="kw-cyan text-[11px]">1x Free Replace</span> apabila terjadi <em>revoke</em> dari server pusat Apple selama masa garansi aktif (<strong class="text-white">3 Bulan, 5 Bulan, atau 1 Tahun</strong>).',
+                "war-2": 'Garansi terikat secara permanen pada <span class="kw-gold font-mono-code text-[11px]">1 UDID</span> yang didaftarkan saat pembelian (tidak dapat dipindahkan ke perangkat lain).',
+                "war-3": "Waktu penerbitan sertifikat pengganti mengikuti kebijakan antrean provider utama serta masa tunggu (<em>cooldown</em>) sistem Apple apabila berlaku pada UDID terkait.",
+                "ord-title": "Alur Pemesanan & Pembayaran",
+                "step-pay": "Bayar",
+                "step-pay-sub": "Konfirmasi order",
+                "step-udid": "Kirim UDID",
+                "step-udid-sub": "Cek via udid.tech",
+                "step-guide": "Guide 🙌🙌",
+                "step-guide-sub": "File & panduan",
+                "pay-label": "Metode Pembayaran Tersedia:",
+                "faq-heading": "Pertanyaan Umum (FAQ)",
+                "faq-q1": "Bagaimana cara mengetahui UDID perangkat saya?",
+                "faq-a1": 'Buka Safari di iPhone/iPad kamu lalu kunjungi <span class="kw-gold font-mono-code text-[11px]">udid.tech</span> dan ikuti langkah pemasangan profil untuk menyalin nomor UDID, atau hubungi admin untuk panduan langsung.',
+                "faq-q2": "Apakah proses ini membutuhkan akses Apple ID / iCloud?",
+                "faq-a2": 'Tidak sama sekali. Kami hanya membutuhkan teks nomor <span class="kw-gold font-mono-code text-[11px]">UDID</span> perangkat kamu. Akun Apple ID dan data iCloud kamu tetap 100% privat dan aman.',
+                "faq-q3": "Kenapa tidak disarankan memakai Free Cert + DNS?",
+                "faq-a3": '<span class="kw-rose text-[11px]">Free Cert</span> + <span class="kw-rose text-[11px]">DNS</span> hanya bersifat sementara dan mudah terblokir Apple. iBaal CERT terdaftar resmi di UDID sehingga cocok untuk pemakaian jangka panjang.',
+                "faq-q4": "Apakah perangkat Bypass bisa pakai Free Cert atau PC?",
+                "faq-a4": 'Perangkat <span class="kw-amber text-[11px]">Bypass</span> <span class="kw-rose text-[11px]">tidak bisa memakai free cert maupun sideload pakai komputer / PC</span>, sehingga wajib menggunakan slot <span class="kw-amber text-[11px]">Bypass Device</span>.',
+                "faq-q5": "Bagaimana sistem garansi 1x Free Replace bekerja?",
+                "faq-a5": 'Jika terjadi revoke selama masa garansi paket (3, 5, atau 12 bulan), kamu mendapat <span class="kw-cyan text-[11px]">1x Free Replace</span> untuk UDID yang sama sesuai antrean server pusat.',
+                "faq-q6": "Apa saja metode pembayaran yang tersedia?",
+                "faq-a6": 'Mendukung QRIS, Transfer Bank, E-Wallet, PayPal, dan Crypto (<span class="kw-gold text-[11px]">USDT / BTC / SOL</span>).',
+                "rev-heading": "Catatan & Review Pembeli",
+                "comm-title": "Gabung Komunitas & Channel Resmi"
+            },
+            en: {
+                "nav-about": "About Cert",
+                "nav-packages": "Packages",
+                "nav-compat": "App Installers",
+                "nav-faq": "FAQ",
+                "nav-reviews": "Reviews",
+                "hero-eyebrow": "Official 1-Year UDID Registration • No PC Required",
+                "hero-opening-caption": 'TIRED OF <span class="gold-gradient-text">FREE CERTS ?</span>',
+                "hero-subtitle": 'Officially register your iPhone/iPad UDID for custom <span class="kw-gold font-mono-code text-xs">.ipa</span> apps without a PC, avoiding sudden revokes, backed by a <span class="kw-cyan text-xs">1x Free Replace</span> warranty.',
+                "hero-cta-primary": "Choose a Plan",
+                "hero-cta-secondary": "Chat with Admin",
+                "metric-1": "Certificate Validity",
+                "metric-2": "Replacement Warranty",
+                "metric-3": "Supported App Installers",
+                "slider-badge": '<i class="fas fa-circle-exclamation mr-1"></i> Free Cert Issues',
+                "edu-eyebrow": "Know Before You Buy",
+                "edu-title": "What Is an iOS Certificate & Why Go Private?",
+                "edu-1-title": "What Is an iOS Cert & How Does It Work?",
+                "edu-1-desc": 'An <strong class="text-zinc-200">iOS Certificate (Cert)</strong> is an official Apple Developer signing credential registered specifically to your iPhone/iPad <span class="kw-gold font-mono-code text-[11px]">UDID</span>. It lets you install custom <span class="kw-cyan font-mono-code text-[11px]">.ipa</span> apps outside the App Store directly on your device without a computer.',
+                "edu-1-pt1": "Install YouTube++, Spotify++, WA Watusi & CapCut Pro freely",
+                "edu-1-pt2": "Clone apps & games directly on your iPhone/iPad",
+                "edu-1-pt3": "100% PC-free and no third-party Apple ID login required",
+                "edu-2-title": "Why Free Certs + DNS Fail for Long-Term Use",
+                "edu-2-desc": 'Public free certificates paired with <span class="kw-rose text-[11px]">Anti-Revoke DNS</span> are strictly <span class="kw-amber text-[11px]">temporary</span>. Once DNS drops, the phone reboots, or Apple revokes the public cert, <em>Unable to Install</em> or unverified app errors pop up and app data can be lost.',
+                "edu-2-sol": '<strong class="text-[#E8C966]">Long-Term Use:</strong> With <strong class="text-white">iBaal CERT</strong>, your UDID is enrolled for reliable long-term usage without relying on temporary DNS tricks.',
+                "edu-3-title": "Important Notice for Bypass Devices",
+                "edu-3-desc": '<span class="kw-amber text-[11px]">Bypass</span> devices (iCloud bypass) <span class="kw-rose text-[11px]">cannot use free certificates</span> or <span class="kw-rose text-[11px]">PC / computer sideloading</span> (AltStore, Sideloadly, 3uTools).',
+                "edu-3-sol": '<strong class="text-[#E8C966]">Bypass Slot Required:</strong> Choose the <span class="kw-amber text-[11px]">Bypass Device</span> option so your device can install and run custom apps properly.',
+                "pkg-eyebrow": "Pricing & Warranty Tiers",
+                "pkg-title": "Select Your Device Plan",
+                "normal-device": "Normal Device",
+                "bypass-device": "Bypass Device",
+                "tap-card-hint": "Press a package card to pause its moving 4-sided border animation.",
+                "badge-popular": "Most Popular",
+                "badge-bonus": "+ CapCut Pro",
+                "badge-full": "Full 1-Year Protection",
+                "per-year": "/ 1 year",
+                "rec-warranty": '<i class="fas fa-shield-halved mr-1"></i> 3-Month Warranty (1x Free Replace)',
+                "vip-warranty": '<i class="fas fa-shield-halved mr-1"></i> 5-Month Warranty (1x Free Replace)',
+                "vippro-warranty": '<i class="fas fa-crown mr-1"></i> Full 1-Year Warranty (1x Free Replace)',
+                "cc-bonus-label": "CapCut Pro Bonus — Supported iOS:",
+                "vippro-apps": "+ Access to 1000+ Custom Apps",
+                "feat-active": "Certificate active for up to 1 full year",
+                "feat-signers": 'Supports <span class="kw-cyan text-[11px]">App Installer</span> ESign, KSign, Scarlet, GBox & LCSign',
+                "feat-mods": "YouTube++, Spotify++, WhatsApp++ & .ipa",
+                "feat-nopc": "Direct on-device installation with no PC needed",
+                "feat-full-protect": 'Year-round warranty protection (<span class="kw-cyan text-[11px]">1x Free Replace</span>)',
+                "spec-tag": "iOS Setup",
+                "spec-title": "Jailbreak Set up",
+                "jb-title": "Jailbreak Set up",
+                "jb-desc": "Guided setup & support for Jailbreak (Dopamine 3.0 / tweaks) by supported iOS version:",
+                "spec-price": "PM / Contact Admin",
+                "imei-title": "Network / Unblock IMEI VIP",
+                "imei-desc": 'All-operator cellular network activation service. Simply send your <span class="kw-amber font-mono-code text-[11px]">*#06#</span> screenshot, 24-hour turnaround.',
+                "imei-duration": "• Active for 3 Months",
+                "compat-eyebrow": "Ecosystem & App Installers",
+                "compat-title": 'Supports Popular <span class="kw-cyan text-base sm:text-lg">App Installer</span> Tools on iPhone & iPad',
+                "compat-desc": 'Every order includes your private <span class="kw-gold font-mono-code text-xs">.p12</span> and <span class="kw-gold font-mono-code text-xs">.mobileprovision</span> files ready to import on iOS 15 through iOS 27+:',
+                "war-title": "Warranty Terms (1x Free Replace)",
+                "war-1": 'Every certificate plan includes <span class="kw-cyan text-[11px]">1x Free Replace</span> if Apple revokes the certificate within your active warranty period (<strong class="text-white">3 Months, 5 Months, or 1 Year</strong>).',
+                "war-2": 'Warranty is bound strictly to the single <span class="kw-gold font-mono-code text-[11px]">UDID</span> registered at purchase and cannot be transferred to another device.',
+                "war-3": "Replacement issuance follows upstream provider policies and Apple's standard device cooldown period if triggered on your UDID.",
+                "ord-title": "Order Flow & Payment Methods",
+                "step-pay": "Bayar",
+                "step-pay-sub": "Confirm order",
+                "step-udid": "Kirim UDID",
+                "step-udid-sub": "Get via udid.tech",
+                "step-guide": "Guide 🙌🙌",
+                "step-guide-sub": "Files & steps",
+                "pay-label": "Accepted Payment Methods:",
+                "faq-heading": "Frequently Asked Questions",
+                "faq-q1": "How do I find my device UDID?",
+                "faq-a1": 'Open Safari on your iPhone/iPad, visit <span class="kw-gold font-mono-code text-[11px]">udid.tech</span>, and follow the configuration profile prompt to copy your UDID, or message us for help.',
+                "faq-q2": "Do you need my Apple ID or iCloud password?",
+                "faq-a2": 'Never. We only require your <span class="kw-gold font-mono-code text-[11px]">UDID</span> string. Your Apple ID and iCloud account stay 100% private and secure.',
+                "faq-q3": "Why are Free Certs + DNS not recommended long-term?",
+                "faq-a3": '<span class="kw-rose text-[11px]">Free Cert</span> + <span class="kw-rose text-[11px]">DNS</span> are only temporary and get revoked quickly by Apple. iBaal CERT enrolls your UDID for long-term use.',
+                "faq-q4": "Can Bypass devices use Free Certs or a PC?",
+                "faq-a4": '<span class="kw-amber text-[11px]">Bypass</span> devices <span class="kw-rose text-[11px]">cannot use free certs or PC / computer sideloading</span>, so they require a <span class="kw-amber text-[11px]">Bypass Device</span> slot.',
+                "faq-q5": "How does the 1x Free Replace warranty work?",
+                "faq-a5": 'If revoked within your warranty window (3, 5, or 12 months), you get <span class="kw-cyan text-[11px]">1x Free Replace</span> for the same UDID subject to upstream queue rules.',
+                "faq-q6": "What payment methods are accepted?",
+                "faq-a6": 'We accept QRIS, Bank Transfer, E-Wallet, PayPal, and Crypto (<span class="kw-gold text-[11px]">USDT / BTC / SOL</span>).',
+                "rev-heading": "Buyer Notes & Reviews",
+                "comm-title": "Join Our Official Community & Channels"
+            }
+        };
+
+        let currentLang = 'id';
+        let currentDeviceMode = 'Normal';
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const phone = "6285359220642";
+        const teleUser = "meugom";
+
+        /* Automatic extension fallback for foto1-3 (.jpg, .png, .jpeg, .webp) */
+        function tryNextExt(img) {
+            const exts = ['png', 'jpeg', 'webp', 'JPG', 'PNG'];
+            const idx = parseInt(img.dataset.extIdx || '0', 10);
+            if (idx < exts.length) {
+                img.dataset.extIdx = String(idx + 1);
+                img.src = `${img.dataset.base}.${exts[idx]}`;
+            } else {
+                img.style.display = 'none';
+            }
+        }
+
+        /* Guaranteed 4.5-second entry popup dismissal so all 3 stacked photos show clearly */
+        function forceHideEntryPopup() {
+            const modal = document.getElementById('entry-popup');
+            if (!modal) return;
+            modal.style.opacity = '0';
+            modal.style.pointerEvents = 'none';
+            setTimeout(() => {
+                modal.style.display = 'none';
+                modal.classList.add('hidden');
+            }, 220);
+        }
+
+        function closeEntryPopup() {
+            forceHideEntryPopup();
+        }
+
+        let countdownSeconds = 5;
+        const cdEl = document.getElementById('popup-countdown');
+        const countdownTimer = setInterval(() => {
+            countdownSeconds -= 1;
+            if (cdEl) cdEl.innerText = String(Math.max(0, countdownSeconds));
+            if (countdownSeconds <= 0) {
+                clearInterval(countdownTimer);
+                forceHideEntryPopup();
+            }
+        }, 1000);
+
+        /* Hard safety timer so popup NEVER stays stuck */
+        setTimeout(() => {
+            clearInterval(countdownTimer);
+            forceHideEntryPopup();
+        }, 5300);
+
+        function toggleCardPause(cardEl) {
+            if (!cardEl) return;
+            cardEl.classList.toggle('card-paused');
+        }
+
+        function toggleFaq(cardEl) {
+            if (!cardEl) return;
+            cardEl.classList.toggle('card-paused');
+            const answer = cardEl.querySelector('.faq-answer');
+            const chevron = cardEl.querySelector('.faq-chevron');
+            if (answer) answer.classList.toggle('hidden');
+            if (chevron) chevron.classList.toggle('rotate-180');
+        }
+
+        const slideCaptions = {
+            id: [
+                '1/3 — Unable to Install "ESign" saat sertifikat gagal diverifikasi.',
+                '2/3 — Tampilan KSign & ESign yang terdampak status sertifikat.',
+                '3/3 — Status "Tidak Terverifikasi" pada app di bawah sertifikat publik.'
+            ],
+            en: [
+                '1/3 — "Unable to Install ESign" when verification fails.',
+                '2/3 — KSign & ESign icons affected by certificate status.',
+                '3/3 — "Tidak Terverifikasi" under public enterprise cert.'
+            ]
+        };
+
+        function renderSlideCaption() {
+            const capEl = document.getElementById('slide-caption');
+            if (capEl) capEl.innerText = slideCaptions[currentLang][currentSlide];
+        }
+
+        function goToSlide(index) {
+            currentSlide = (index + totalSlides) % totalSlides;
+            for (let i = 0; i < totalSlides; i++) {
+                const slide = document.getElementById(`slide-${i}`);
+                const dot = document.getElementById(`sdot-${i}`);
+                if (slide) slide.classList.toggle('hidden', i !== currentSlide);
+                if (dot) {
+                    dot.className = i === currentSlide
+                        ? 'w-6 h-1.5 rounded-full bg-[#E8C966] transition-all'
+                        : 'w-2 h-1.5 rounded-full bg-white/20 transition-all';
+                }
+            }
+            renderSlideCaption();
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
+        }
+
+        setInterval(nextSlide, 3500);
+
+        function setLang(lang) {
+            currentLang = lang;
+            const btnId = document.getElementById('lang-id');
+            const btnEn = document.getElementById('lang-en');
+
+            if (lang === 'id') {
+                btnId.className = "px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#D4AF37] text-black transition";
+                btnEn.className = "px-2.5 py-1 rounded-md text-[11px] font-bold text-zinc-400 hover:text-white transition";
+            } else {
+                btnEn.className = "px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#D4AF37] text-black transition";
+                btnId.className = "px-2.5 py-1 rounded-md text-[11px] font-bold text-zinc-400 hover:text-white transition";
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[lang][key]) {
+                    el.innerHTML = dict[lang][key];
+                }
+            });
+
+            renderSlideCaption();
+            updateLinks();
+        }
+
+        function showBypassInfo() {
+            alert(
+                currentLang === 'id'
+                    ? 'Bypass device tidak bisa memakai free cert maupun sideload pakai komputer/PC. Pilih BYPASS DEVICE khusus perangkat bekas bypass iCloud.'
+                    : 'Bypassed devices cannot use free certs or PC/computer sideloading. Choose BYPASS DEVICE only for iCloud-bypassed devices.'
+            );
+        }
+
+        function setDeviceType(mode) {
+            currentDeviceMode = mode;
+            const btnNormal = document.getElementById('btn-normal');
+            const btnBypass = document.getElementById('btn-bypass');
+            const bypassNote = document.getElementById('bypass-note');
+
+            const priceRec = document.getElementById('price-recommended');
+            const priceVip = document.getElementById('price-vip');
+            const priceVipPro = document.getElementById('price-vippro');
+
+            if (mode === 'Normal') {
+                btnNormal.className = "px-5 py-2.5 rounded-lg text-xs font-bold bg-[#D4AF37] text-black transition";
+                btnBypass.className = "px-5 py-2.5 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition flex items-center gap-1.5";
+                bypassNote.classList.add('hidden');
+
+                priceRec.innerText = "120K / $7";
+                priceVip.innerText = "150K / $8";
+                priceVipPro.innerText = "330K / $19";
+            } else {
+                btnBypass.className = "px-5 py-2.5 rounded-lg text-xs font-bold bg-[#D4AF37] text-black transition flex items-center gap-1.5";
+                btnNormal.className = "px-5 py-2.5 rounded-lg text-xs font-bold text-zinc-400 hover:text-white transition";
+                bypassNote.classList.remove('hidden');
+
+                priceRec.innerText = "150K / $8";
+                priceVip.innerText = "180K / $10";
+                priceVipPro.innerText = "360K / $20";
+            }
+
+            updateLinks();
+        }
+
+        function updateLinks() {
+            const deviceText = currentDeviceMode === 'Normal' ? 'Normal Device' : 'Bypass Device';
+
+            const plans = [
+                { id: 'card-recommended', name: 'Recommended', priceId: 'price-recommended', warId: 'Garansi 3 Bulan (1x Replace)', warEn: '3-Month Warranty (1x Replace)' },
+                { id: 'card-vip', name: 'VIP', priceId: 'price-vip', warId: 'Garansi 5 Bulan (1x Replace)', warEn: '5-Month Warranty (1x Replace)' },
+                { id: 'card-vippro', name: 'VIP Pro', priceId: 'price-vippro', warId: 'Garansi 1 Tahun Penuh (1x Replace)', warEn: 'Full 1-Year Warranty (1x Replace)' },
+                { id: 'card-jailbreak', name: 'Jailbreak Set up', priceId: null, warId: 'iOS Setup', warEn: 'iOS Setup' },
+                { id: 'card-imei', name: 'Network / Unblock IMEI VIP', priceId: null, warId: '200K / $11 (3 Bulan)', warEn: '200K / $11 (3 Months)' }
+            ];
+
+            plans.forEach(plan => {
+                const card = document.getElementById(plan.id);
+                if (!card) return;
+
+                const priceVal = plan.priceId ? document.getElementById(plan.priceId).innerText : '';
+                const warText = currentLang === 'id' ? plan.warId : plan.warEn;
+                let msg = '';
+
+                if (plan.id === 'card-imei') {
+                    msg = currentLang === 'en'
+                        ? `Hello Admin, I want to order Network / Unblock IMEI VIP (200K / $11 - 3 Months). Here is my *#06# screenshot.`
+                        : `Halo Admin, saya mau order Network / Unblock IMEI VIP (200K / $11 - Aktif 3 Bulan). Ini screenshot *#06# saya.`;
+                } else if (plan.id === 'card-jailbreak') {
+                    msg = currentLang === 'en'
+                        ? `Hello Admin, I would like to inquire about Jailbreak Set up for my ${deviceText}.`
+                        : `Halo Admin, saya mau tanya info & harga Jailbreak Set up untuk ${deviceText}.`;
+                } else {
+                    msg = currentLang === 'en'
+                        ? `Hello Admin, I want to order iBaal CERT ${plan.name} (${priceVal}) for ${deviceText} — ${warText}.`
+                        : `Halo Admin, saya mau order iBaal CERT paket ${plan.name} (${priceVal}) untuk ${deviceText} — ${warText}.`;
+                }
+
+                card.querySelectorAll('.wa-link-wa').forEach(a => {
+                    a.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+                });
+                card.querySelectorAll('.wa-link-tele').forEach(a => {
+                    a.href = `https://t.me/${teleUser}?text=${encodeURIComponent(msg)}`;
+                });
+            });
+        }
+
+        function formatAppleDateTime(appleSec) {
+            const d = new Date((appleSec + 978307200) * 1000);
+            const datePart = d.toLocaleDateString("id-ID", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                timeZone: "Asia/Jakarta"
+            });
+            const timePart = d.toLocaleTimeString("id-ID", {
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZone: "Asia/Jakarta"
+            });
+            return `${datePart} • ${timePart} WIB`;
+        }
+
+        const rawReviews = [
+            { sortTs: 825635000, dateLabel: "26 Nov 2026 • 16:40 WIB", name: "Kevin", platform: "Discord", device: "iPhone 15 Pro Max", quote: "ambil dari server dc, kirim udid bentar terus tinggal ikutin step-nya. aman di 15 pro max." },
+            { sortTs: 825460000, dateLabel: "24 Nov 2026 • 15:55 WIB", name: "Raka", platform: "Telegram", device: "iPhone 14 Plus", quote: "chat lewat tele, udah beres dipasang di 14 plus dan dipake harian gak rewel." },
+            { sortTs: 825200000, dateLabel: "21 Nov 2026 • 12:20 WIB", name: "tari_m", platform: "WhatsApp", device: "iPhone 12", quote: "kirim ss *#06# via wa, gak lama kemudian sinyal di iPhone 12 udah balik lagi." },
+            { sortTs: 817306735.536131, dateLabel: formatAppleDateTime(817306735.536131), name: "Crazy", platform: "Discord", device: "iPhone 13 / 14 / SE3", quote: "nemu kontaknya dari discord, dikasih file sama panduan jelas. buat iPhone 13 aman." },
+            { sortTs: 817272687.794266, dateLabel: formatAppleDateTime(817272687.794266), name: "dimtha", platform: "WhatsApp", device: "iPhone 11 Series / SE2", quote: "chat wa malem tetep dibales, udid iPhone 11 kepasang rapi tanpa ribet colok laptop." },
+            { sortTs: 817222473.190285, dateLabel: formatAppleDateTime(817222473.190285), name: "Hammporph", platform: "WhatsApp", device: "iPhone 15 Series", quote: "orderan kedua gw di iPhone 15, prosesnya lurus gak muter-muter." },
+            { sortTs: 817141210.953326, dateLabel: formatAppleDateTime(817141210.953326), name: "ivn", platform: "Discord", device: "iPhone 16 Series", quote: "dm discord nanya slot iPhone 16, beres konfirmasi langsung masuk antrean dan aktif." },
+            { sortTs: 816944641.983384, dateLabel: formatAppleDateTime(816944641.983384), name: "babyhash", platform: "Discord", device: "iPhone 16 Series", quote: "udah capek main dns gratisan di iPhone 16, pindah cert privat jauh lebih tenang." },
+            { sortTs: 816937079.783184, dateLabel: formatAppleDateTime(816937079.783184), name: "malay", platform: "WhatsApp", device: "iPhone 13 / 14 / SE3", quote: "order dari wa, fast respon dan panduannya gampang diikuti buat pemula." },
+            { sortTs: 816933123.623888, dateLabel: formatAppleDateTime(816933123.623888), name: "denis", platform: "WhatsApp", device: "iPhone 14 Pro / 15 Series", quote: "pasang di 14 pro aman, file cert udah lengkap tinggal import ke signer." },
+            { sortTs: 816927020.746777, dateLabel: formatAppleDateTime(816927020.746777), name: "nandoindependent", platform: "Discord", device: "iPhone 15 Pro Series", quote: "transaksi lewat dc lancar, di 15 pro jalan mulus gak ada drama." },
+            { sortTs: 816889959.304414, dateLabel: formatAppleDateTime(816889959.304414), name: "brian", platform: "WhatsApp", device: "iPhone X", quote: "buat iPhone X lama masih kepake banget, daripada nyari cert bocor tiap minggu." },
+            { sortTs: 816884137.487672, dateLabel: formatAppleDateTime(816884137.487672), name: "Hammporph", platform: "WhatsApp", device: "iPhone 13 / 14 / SE3", quote: "buat unit satunya juga aman, prosesnya cepet dan jelas arahannya." },
+            { sortTs: 816868860.379887, dateLabel: formatAppleDateTime(816868860.379887), name: "flipperboat", platform: "Discord", device: "iPhone XS / XR / 11", quote: "dari dc langsung gas ambil buat xr, alur bayar -> kirim udid -> guide gampang diikuti." },
+            { sortTs: 816868702.732459, dateLabel: formatAppleDateTime(816868702.732459), name: "enkeiz", platform: "WhatsApp", device: "iOS Device", quote: "simpel sih, kirim udid sesuai format terus tinggal ikutin arahannya." },
+            { sortTs: 816861832.5752, dateLabel: formatAppleDateTime(816861832.5752), name: "priyadi", platform: "Telegram", device: "iPhone 11 Series / SE2", quote: "chat lewat tele cepet nyambungnya, iPhone 11 udah jalan normal lagi." },
+            { sortTs: 816844529.223725, dateLabel: formatAppleDateTime(816844529.223725), name: "dicky", platform: "WhatsApp", device: "iPhone 11 Series / SE2", quote: "gak pake ribet tanya password macem-macem, cukup udid aja." },
+            { sortTs: 816724688.51965, dateLabel: formatAppleDateTime(816724688.51965), name: "Af", platform: "WhatsApp", device: "iPhone 11 Series / SE2", quote: "udah beres dipasang di iPhone 11, respons admin ramah." },
+            { sortTs: 816664751.561773, dateLabel: formatAppleDateTime(816664751.561773), name: "iam", platform: "Discord", device: "iPhone 14 Pro / 15 Series", quote: "nemu kontaknya dari discord, amanah dan sesuai yang dijelasin." },
+            { sortTs: 816625903.366569, dateLabel: formatAppleDateTime(816625903.366569), name: "denz", platform: "WhatsApp", device: "iPhone X", quote: "buat hp cadangan iPhone X lumayan banget biar gak gonta-ganti dns." },
+            { sortTs: 816619378.336473, dateLabel: formatAppleDateTime(816619378.336473), name: "NardiraDika", platform: "WhatsApp", device: "iPhone 11 Series / SE2", quote: "iPhone 11 beres di-setup, jelas aturannya dari awal." },
+            { sortTs: 815950000, dateLabel: "10 Nov 2026 • 20:14 WIB", name: "Revindra", platform: "WhatsApp", device: "iPhone 13", quote: "👍 Stiker dikirim, mantap min!" },
+            { sortTs: 815770000, dateLabel: "08 Nov 2026 • 18:10 WIB", name: "Roy Aditya", platform: "Telegram", device: "iPhone 15 Pro", quote: "Ok mas, langsung sat set aktif!" },
+            { sortTs: 815590000, dateLabel: "06 Nov 2026 • 16:05 WIB", name: "Alex (US)", platform: "Discord", device: "iPhone 15 Pro Max", quote: "Fast response, crypto payment accepted!" },
+            { sortTs: 815410000, dateLabel: "04 Nov 2026 • 14:22 WIB", name: "UcupOnly", platform: "WhatsApp", device: "iPhone 12 Pro", quote: "Kalau mau backup colok, aman jaya!" },
+            { sortTs: 815230000, dateLabel: "02 Nov 2026 • 12:30 WIB", name: "8 lennn 🦋", platform: "WhatsApp", device: "iPhone 14", quote: "Tinggal login akun, beres ngga ribet!" },
+            { sortTs: 815050000, dateLabel: "31 Okt 2026 • 10:15 WIB", name: "David (UK)", platform: "Telegram", device: "iPhone 13 Pro", quote: "Working perfectly, thanks min!" }
+        ].sort((a, b) => b.sortTs - a.sortTs);
+
+        function platformBadgeStyle(platform) {
+            if (platform === "Discord") return "bg-indigo-500/15 text-indigo-300 border-indigo-400/40";
+            if (platform === "Telegram") return "bg-sky-500/15 text-sky-300 border-sky-400/40";
+            return "bg-emerald-500/15 text-emerald-300 border-emerald-400/40";
+        }
+
+        function renderReviews(filter = 'all') {
+            const grid = document.getElementById('reviews-grid');
+            if (!grid) return;
+
+            const list = filter === 'all'
+                ? rawReviews
+                : rawReviews.filter(r => r.platform === filter);
+
+            grid.innerHTML = list.map(item => `
+                <div onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
+                    <div class="rainbow-card-inner p-4 flex flex-col justify-between gap-2.5">
+                        <div class="card-content space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-extrabold text-white">${item.name}</span>
+                                <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-full border ${platformBadgeStyle(item.platform)}">
+                                    ${item.platform}
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-code text-zinc-400">
+                                <span><i class="far fa-clock text-[#E8C966] mr-1"></i>${item.dateLabel}</span>
+                                <span class="text-zinc-300 truncate">${item.device}</span>
+                            </div>
+                            <p class="text-xs text-zinc-300 leading-relaxed pt-1">
+                                “${item.quote}”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterReviews(platform) {
+            ['all', 'Discord', 'WhatsApp', 'Telegram'].forEach(key => {
+                const btn = document.getElementById(`rev-filter-${key}`);
+                if (!btn) return;
+                if (key === platform) {
+                    btn.className = "px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#D4AF37] text-black transition";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white/[0.05] text-zinc-300 hover:text-white border border-white/10 transition";
+                }
+            });
+            renderReviews(platform);
+        }
+
+        renderSlideCaption();
+        updateLinks();
+        renderReviews('all');
+    </script>
+</body>
+</html>
