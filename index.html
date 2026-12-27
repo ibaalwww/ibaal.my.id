@@ -448,7 +448,7 @@
                             </p>
                         </div>
 
-                        <!-- Toggle Menu Trial / VIP -->
+                        <!-- Switch Menu Trial / VIP -->
                         <div class="inline-flex bg-[#131317] p-1.5 rounded-2xl border border-white/10 shadow-inner self-start lg:self-center shrink-0" onclick="event.stopPropagation()">
                             <button id="btn-hdwa-trial" type="button" onclick="setHdWaTab('Trial')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition">
                                 <i class="fab fa-whatsapp mr-1.5"></i> Trial
@@ -459,110 +459,55 @@
                         </div>
                     </div>
 
-                    <!-- Card Trial & VIP -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                        <!-- CARD TRIAL -->
-                        <div id="card-hdwa-trial" class="relative overflow-hidden bg-[#0C0C0F]/95 border border-white/15 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
-                            <!-- Background Ikon WhatsApp -->
-                            <div class="absolute inset-0 pointer-events-none opacity-[0.07] overflow-hidden flex items-center justify-end pr-4 gap-3">
-                                <i class="fab fa-whatsapp text-[130px] text-emerald-400"></i>
-                                <i class="fab fa-whatsapp text-[72px] text-emerald-300 -mt-16"></i>
-                            </div>
-
-                            <div class="relative z-10 space-y-4">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2.5">
-                                        <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center">
-                                            <i class="fab fa-whatsapp text-emerald-400 text-xl"></i>
-                                        </span>
-                                        HD Story WA — Trial
-                                    </span>
-                                    <span class="text-[11px] font-mono-code px-3 py-1 rounded-full bg-white/10 border border-white/15 text-zinc-200 font-bold">
-                                        FREE TRIAL
-                                    </span>
-                                </div>
-
-                                <div class="flex items-baseline gap-2 pt-1">
-                                    <span class="text-3xl sm:text-4xl font-extrabold text-white font-mono-code">Gratis</span>
-                                    <span class="text-xs sm:text-sm text-zinc-400 font-mono-code">/ coba dulu</span>
-                                </div>
-
-                                <ul class="space-y-3 text-xs sm:text-sm text-zinc-300">
-                                    <li class="flex items-center gap-2.5">
-                                        <i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i>
-                                        <span>Tes upload Status WA jernih anti buram</span>
-                                    </li>
-                                    <li class="flex items-center gap-2.5">
-                                        <i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i>
-                                        <span>Support foto &amp; video HD via dokumen</span>
-                                    </li>
-                                    <li class="flex items-center gap-2.5">
-                                        <i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i>
-                                        <span>Command: <span class="kw-cyan font-mono-code text-xs">.hdibaal</span> <span class="kw-gold font-mono-code text-xs">.hdfoto</span> <span class="kw-amber font-mono-code text-xs">.hdmenu</span></span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="relative z-10 grid grid-cols-2 gap-3 pt-2" onclick="event.stopPropagation()">
-                                <a id="wa-hdwa-trial" href="https://wa.me/6285359220642?text=Halo%20Admin%20iBaal%20CERT%2C%20saya%20mau%20coba%20*HD%20Story%20WhatsApp%20-%20Trial*%20(Gratis)%20kak!" target="_blank" rel="noopener noreferrer" class="btn-wa-vivid py-3 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2">
-                                    <i class="fab fa-whatsapp text-base"></i> WhatsApp
-                                </a>
-                                <a id="tele-hdwa-trial" href="https://t.me/meugom?text=Halo%20Admin%20iBaal%20CERT%2C%20saya%20mau%20coba%20*HD%20Story%20WhatsApp%20-%20Trial*%20(Gratis)%20kak!" target="_blank" rel="noopener noreferrer" class="btn-tele-vivid py-3 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2">
-                                    <i class="fab fa-telegram text-base"></i> Telegram
-                                </a>
-                            </div>
+                    <!-- Single Switchable Card -->
+                    <div id="card-hdwa-single" class="relative overflow-hidden bg-[#0C0C0F]/95 border border-emerald-400/55 ring-1 ring-emerald-400/30 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+                        <!-- Background Ikon WhatsApp -->
+                        <div class="absolute inset-0 pointer-events-none opacity-[0.08] overflow-hidden flex items-center justify-end pr-4 gap-3">
+                            <i class="fab fa-whatsapp text-[145px] text-emerald-400"></i>
+                            <i class="fab fa-whatsapp text-[82px] text-[#E8C966] -mt-16"></i>
                         </div>
 
-                        <!-- CARD VIP -->
-                        <div id="card-hdwa-vip" class="relative overflow-hidden bg-[#0C0C0F]/95 border border-emerald-400/55 ring-1 ring-emerald-400/30 rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
-                            <!-- Background Ikon WhatsApp -->
-                            <div class="absolute inset-0 pointer-events-none opacity-[0.08] overflow-hidden flex items-center justify-end pr-4 gap-3">
-                                <i class="fab fa-whatsapp text-[138px] text-emerald-400"></i>
-                                <i class="fab fa-whatsapp text-[78px] text-[#E8C966] -mt-16"></i>
-                            </div>
-
-                            <div class="relative z-10 space-y-4">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2.5">
-                                        <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center">
-                                            <i class="fab fa-whatsapp text-emerald-400 text-xl"></i>
-                                        </span>
-                                        HD Story WA — VIP
+                        <div class="relative z-10 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="hdwa-card-title" class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2.5">
+                                    <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center">
+                                        <i class="fab fa-whatsapp text-emerald-400 text-xl"></i>
                                     </span>
-                                    <span class="text-[11px] font-mono-code px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-bold">
-                                        <i class="fas fa-crown mr-1"></i> VIP
-                                    </span>
-                                </div>
-
-                                <div class="flex items-baseline gap-2 pt-1">
-                                    <span class="text-3xl sm:text-4xl font-extrabold text-emerald-400 font-mono-code">20K / $1</span>
-                                    <span class="text-xs sm:text-sm text-zinc-400 font-mono-code">/ bulan</span>
-                                </div>
-
-                                <ul class="space-y-3 text-xs sm:text-sm text-zinc-200">
-                                    <li class="flex items-center gap-2.5">
-                                        <i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i>
-                                        <span>Prioritas VPS • proses cepat tanpa antre</span>
-                                    </li>
-                                    <li class="flex items-center gap-2.5">
-                                        <i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i>
-                                        <span>Video 60fps hingga <strong>200 MB</strong> &amp; foto lossless</span>
-                                    </li>
-                                    <li class="flex items-center gap-2.5">
-                                        <i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i>
-                                        <span>Command: <span class="kw-cyan font-mono-code text-xs">.hdibaal</span> <span class="kw-gold font-mono-code text-xs">.hdfoto</span> <span class="kw-amber font-mono-code text-xs">.hdmenu</span></span>
-                                    </li>
-                                </ul>
+                                    <span>HD Story WA <i class="fas fa-crown text-[#E8C966] ml-1"></i></span>
+                                </span>
+                                <span id="hdwa-card-badge" class="text-[11px] font-mono-code px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-bold">
+                                    <i class="fas fa-crown mr-1"></i> VIP
+                                </span>
                             </div>
 
-                            <div class="relative z-10 grid grid-cols-2 gap-3 pt-2" onclick="event.stopPropagation()">
-                                <a id="wa-hdwa-vip" href="https://wa.me/6285359220642?text=Halo%20Admin%20iBaal%20CERT%2C%20saya%20mau%20beli%20*HD%20Story%20WhatsApp%20-%20VIP*%20(20K%20%2F%20%241%20%2F%20bulan)%20kak!" target="_blank" rel="noopener noreferrer" class="btn-wa-vivid py-3 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2">
-                                    <i class="fab fa-whatsapp text-base"></i> WhatsApp
-                                </a>
-                                <a id="tele-hdwa-vip" href="https://t.me/meugom?text=Halo%20Admin%20iBaal%20CERT%2C%20saya%20mau%20beli%20*HD%20Story%20WhatsApp%20-%20VIP*%20(20K%20%2F%20%241%20%2F%20bulan)%20kak!" target="_blank" rel="noopener noreferrer" class="btn-tele-vivid py-3 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2">
-                                    <i class="fab fa-telegram text-base"></i> Telegram
-                                </a>
+                            <div class="flex items-baseline gap-2 pt-1">
+                                <span id="hdwa-card-price" class="text-3xl sm:text-4xl font-extrabold text-emerald-400 font-mono-code">20K / $1</span>
+                                <span id="hdwa-card-unit" class="text-xs sm:text-sm text-zinc-400 font-mono-code">/ bulan</span>
                             </div>
+
+                            <ul id="hdwa-card-features" class="space-y-3 text-xs sm:text-sm text-zinc-200">
+                                <li class="flex items-center gap-2.5">
+                                    <i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i>
+                                    <span>Prioritas VPS • proses cepat tanpa antre</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i>
+                                    <span>Video 60fps hingga <strong>200 MB</strong> &amp; foto lossless</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i>
+                                    <span>Command: <span class="kw-cyan font-mono-code text-xs">.hdibaal</span> <span class="kw-gold font-mono-code text-xs">.hdfoto</span> <span class="kw-amber font-mono-code text-xs">.hdmenu</span></span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="relative z-10 grid grid-cols-2 gap-3 pt-2" onclick="event.stopPropagation()">
+                            <a id="wa-hdwa-link" href="https://wa.me/6285359220642?text=Halo%20Admin%20iBaal%20CERT%2C%20saya%20mau%20beli%20*HD%20Story%20WA%20VIP*%20(20K%20%2F%20%241%20%2F%20bulan)%20kak!" target="_blank" rel="noopener noreferrer" class="btn-wa-vivid py-3 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2">
+                                <i class="fab fa-whatsapp text-base"></i> WhatsApp
+                            </a>
+                            <a id="tele-hdwa-link" href="https://t.me/meugom?text=Halo%20Admin%20iBaal%20CERT%2C%20saya%20mau%20beli%20*HD%20Story%20WA%20VIP*%20(20K%20%2F%20%241%20%2F%20bulan)%20kak!" target="_blank" rel="noopener noreferrer" class="btn-tele-vivid py-3 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2">
+                                <i class="fab fa-telegram text-base"></i> Telegram
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -1718,20 +1663,49 @@
         function setHdWaTab(tab) {
             const btnTrial = document.getElementById('btn-hdwa-trial');
             const btnVip = document.getElementById('btn-hdwa-vip');
-            const cardTrial = document.getElementById('card-hdwa-trial');
-            const cardVip = document.getElementById('card-hdwa-vip');
-            if (!btnTrial || !btnVip || !cardTrial || !cardVip) return;
+            const titleEl = document.getElementById('hdwa-card-title');
+            const badgeEl = document.getElementById('hdwa-card-badge');
+            const priceEl = document.getElementById('hdwa-card-price');
+            const unitEl = document.getElementById('hdwa-card-unit');
+            const featEl = document.getElementById('hdwa-card-features');
+            const waEl = document.getElementById('wa-hdwa-link');
+            const teleEl = document.getElementById('tele-hdwa-link');
+            if (!btnTrial || !btnVip || !titleEl || !badgeEl || !priceEl || !unitEl || !featEl || !waEl || !teleEl) return;
 
             if (tab === 'Trial') {
                 btnTrial.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#D4AF37] text-black transition";
                 btnVip.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition";
-                cardTrial.classList.add('border-emerald-400/55', 'ring-1', 'ring-emerald-400/30');
-                cardVip.classList.remove('border-emerald-400/55', 'ring-1', 'ring-emerald-400/30');
+                titleEl.innerHTML = '<span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center"><i class="fab fa-whatsapp text-emerald-400 text-xl"></i></span><span>HD Story WA Trial</span>';
+                badgeEl.className = "text-[11px] font-mono-code px-3 py-1 rounded-full bg-white/10 border border-white/15 text-zinc-200 font-bold";
+                badgeEl.innerHTML = 'FREE TRIAL';
+                priceEl.className = "text-3xl sm:text-4xl font-extrabold text-white font-mono-code";
+                priceEl.innerText = "Gratis";
+                unitEl.innerText = "/ coba dulu";
+                featEl.innerHTML = `
+                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Tes upload Status WA jernih anti buram</span></li>
+                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Support foto &amp; video HD via dokumen</span></li>
+                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Command: <span class="kw-cyan font-mono-code text-xs">.hdibaal</span> <span class="kw-gold font-mono-code text-xs">.hdfoto</span> <span class="kw-amber font-mono-code text-xs">.hdmenu</span></span></li>
+                `;
+                const msg = encodeURIComponent('Halo Admin iBaal CERT, saya mau coba *HD Story WA Trial* (Gratis) kak!');
+                waEl.href = 'https://wa.me/6285359220642?text=' + msg;
+                teleEl.href = 'https://t.me/meugom?text=' + msg;
             } else {
                 btnVip.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#D4AF37] text-black transition";
                 btnTrial.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition";
-                cardVip.classList.add('border-emerald-400/55', 'ring-1', 'ring-emerald-400/30');
-                cardTrial.classList.remove('border-emerald-400/55', 'ring-1', 'ring-emerald-400/30');
+                titleEl.innerHTML = '<span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center"><i class="fab fa-whatsapp text-emerald-400 text-xl"></i></span><span>HD Story WA <i class="fas fa-crown text-[#E8C966] ml-1"></i></span>';
+                badgeEl.className = "text-[11px] font-mono-code px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-bold";
+                badgeEl.innerHTML = '<i class="fas fa-crown mr-1"></i> VIP';
+                priceEl.className = "text-3xl sm:text-4xl font-extrabold text-emerald-400 font-mono-code";
+                priceEl.innerText = "20K / $1";
+                unitEl.innerText = "/ bulan";
+                featEl.innerHTML = `
+                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Prioritas VPS • proses cepat tanpa antre</span></li>
+                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Video 60fps hingga <strong>200 MB</strong> &amp; foto lossless</span></li>
+                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Command: <span class="kw-cyan font-mono-code text-xs">.hdibaal</span> <span class="kw-gold font-mono-code text-xs">.hdfoto</span> <span class="kw-amber font-mono-code text-xs">.hdmenu</span></span></li>
+                `;
+                const msg = encodeURIComponent('Halo Admin iBaal CERT, saya mau beli *HD Story WA VIP* (20K / $1 / bulan) kak!');
+                waEl.href = 'https://wa.me/6285359220642?text=' + msg;
+                teleEl.href = 'https://t.me/meugom?text=' + msg;
             }
         }
 
