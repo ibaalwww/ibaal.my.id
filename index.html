@@ -431,30 +431,30 @@
         <div onclick="toggleCardPause(this)" class="rainbow-border-card cursor-pointer">
             <div class="rainbow-card-inner p-6 sm:p-8">
                 <div class="card-content space-y-6">
-                    <!-- Header -->
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
-                        <div class="space-y-2">
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50">
+                    <!-- Header Centered -->
+                    <div class="flex flex-col items-center text-center gap-4 pb-5 border-b border-white/[0.08]">
+                        <div class="space-y-2.5 flex flex-col items-center">
+                            <div class="inline-flex items-center justify-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50">
                                 <i class="fab fa-whatsapp text-emerald-400 text-sm"></i>
                                 <span data-i18n="hdwa-badge" class="text-[11px] font-mono-code uppercase tracking-widest text-emerald-200 font-bold">
-                                    NEW RELEASE • iBaal STATUS HD
+                                    NEW RELEASE • IBAAL STATUS HD
                                 </span>
                             </div>
-                            <h2 data-i18n="hdwa-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white uppercase leading-tight">
+                            <h2 data-i18n="hdwa-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white uppercase leading-tight text-center">
                                 HD STORY <span class="gold-gradient-text">WHATSAPP</span>
                             </h2>
-                            <p data-i18n="hdwa-desc" class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
-                                Bot kompresi otomatis untuk <strong class="text-white">Video 60fps Max s/d 200 MB</strong> &amp; <strong class="text-white">foto HD</strong> agar Status WA jernih anti pecah & burik.
+                            <p data-i18n="hdwa-desc" class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl text-center">
+                                Bot kompresi otomatis untuk <strong class="text-white">Video 60fps Max s/d 200 MB</strong> &amp; <strong class="text-white">foto HD</strong> agar Status WA jernih anti pecah &amp; burik.
                             </p>
                         </div>
 
-                        <!-- Switch Menu Trial / VIP -->
-                        <div class="inline-flex bg-[#131317] p-1.5 rounded-2xl border border-white/10 shadow-inner self-start lg:self-center shrink-0" onclick="event.stopPropagation()">
-                            <button id="btn-hdwa-trial" type="button" onclick="setHdWaTab('Trial')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition">
-                                <i class="fab fa-whatsapp mr-1.5"></i> Trial
+                        <!-- Switch Menu Trial / VIP Centered -->
+                        <div class="w-full max-w-md grid grid-cols-2 bg-[#131317] p-1.5 rounded-2xl border border-white/10 shadow-inner" onclick="event.stopPropagation()">
+                            <button id="btn-hdwa-trial" type="button" onclick="setHdWaTab('Trial')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition inline-flex items-center justify-center gap-1.5">
+                                <i class="fab fa-whatsapp"></i> Trial
                             </button>
-                            <button id="btn-hdwa-vip" type="button" onclick="setHdWaTab('VIP')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#D4AF37] text-black transition">
-                                <i class="fas fa-crown mr-1.5"></i> VIP
+                            <button id="btn-hdwa-vip" type="button" onclick="setHdWaTab('VIP')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#D4AF37] text-black transition inline-flex items-center justify-center gap-1.5">
+                                <i class="fas fa-crown"></i> VIP
                             </button>
                         </div>
                     </div>
@@ -492,7 +492,7 @@
                                 </li>
                                 <li class="flex items-center gap-2.5">
                                     <i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i>
-                                    <span>Video 60fps hingga <strong>200 MB</strong> &amp; foto lossless</span>
+                                    <span>Video 60fps Max s/d <strong>200 MB</strong> &amp; foto HD</span>
                                 </li>
                                 <li class="flex items-center gap-2.5">
                                     <i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i>
@@ -1399,7 +1399,7 @@
                 "comm-title": "Gabung Komunitas & Channel Resmi",
                 "hdwa-badge": "NEW RELEASE • iBaal STATUS HD",
                 "hdwa-title": 'HD STORY <span class="gold-gradient-text">WHATSAPP</span>',
-                "hdwa-desc": 'Bot kompresi otomatis di VPS untuk <strong class="text-white">video 60fps s/d 200 MB</strong> &amp; <strong class="text-white">foto lossless</strong> agar Status WA jernih anti pecah.',
+                "hdwa-desc": 'Bot kompresi otomatis untuk <strong class="text-white">Video 60fps Max s/d 200 MB</strong> &amp; <strong class="text-white">foto HD</strong> agar Status WA jernih anti pecah &amp; burik.',
                 "evt-w1-label": '<i class="fas fa-trophy mr-1"></i> Pemenang #1',
                 "evt-w2-label": '<i class="fas fa-trophy mr-1"></i> Pemenang #2',
                 "evt-cd-label": "Batas Klaim:",
@@ -1492,7 +1492,7 @@
                 "comm-title": "Join Our Official Community & Channels",
                 "hdwa-badge": "NEW RELEASE • iBaal STATUS HD",
                 "hdwa-title": 'HD STORY <span class="gold-gradient-text">WHATSAPP</span>',
-                "hdwa-desc": 'Bot kompresi otomatis di VPS untuk <strong class="text-white">video 60fps s/d 200 MB</strong> &amp; <strong class="text-white">foto lossless</strong> agar Status WA jernih anti pecah.',
+                "hdwa-desc": 'Bot kompresi otomatis untuk <strong class="text-white">Video 60fps Max s/d 200 MB</strong> &amp; <strong class="text-white">foto HD</strong> agar Status WA jernih anti pecah &amp; burik.',
                 "evt-w1-label": '<i class="fas fa-trophy mr-1"></i> Winner #1',
                 "evt-w2-label": '<i class="fas fa-trophy mr-1"></i> Winner #2',
                 "evt-cd-label": "Claim Window:",
@@ -1673,8 +1673,8 @@
             if (!btnTrial || !btnVip || !titleEl || !badgeEl || !priceEl || !unitEl || !featEl || !waEl || !teleEl) return;
 
             if (tab === 'Trial') {
-                btnTrial.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#D4AF37] text-black transition";
-                btnVip.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition";
+                btnTrial.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#D4AF37] text-black transition inline-flex items-center justify-center gap-1.5";
+                btnVip.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition inline-flex items-center justify-center gap-1.5";
                 titleEl.innerHTML = '<span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center"><i class="fab fa-whatsapp text-emerald-400 text-xl"></i></span><span>HD Story WA Trial</span>';
                 badgeEl.className = "text-[11px] font-mono-code px-3 py-1 rounded-full bg-white/10 border border-white/15 text-zinc-200 font-bold";
                 badgeEl.innerHTML = 'FREE TRIAL';
@@ -1682,16 +1682,16 @@
                 priceEl.innerText = "Gratis";
                 unitEl.innerText = "/ coba dulu";
                 featEl.innerHTML = `
-                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Tes upload Status WA jernih anti buram</span></li>
-                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Support foto &amp; video HD via dokumen</span></li>
+                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Tes upload Status WA jernih anti pecah &amp; burik</span></li>
+                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Support foto HD &amp; video HD via dokumen</span></li>
                     <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Command: <span class="kw-cyan font-mono-code text-xs">.hdibaal</span> <span class="kw-gold font-mono-code text-xs">.hdfoto</span> <span class="kw-amber font-mono-code text-xs">.hdmenu</span></span></li>
                 `;
                 const msg = encodeURIComponent('Halo Admin iBaal CERT, saya mau coba *HD Story WA Trial* (Gratis) kak!');
                 waEl.href = 'https://wa.me/6285359220642?text=' + msg;
                 teleEl.href = 'https://t.me/meugom?text=' + msg;
             } else {
-                btnVip.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#D4AF37] text-black transition";
-                btnTrial.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition";
+                btnVip.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#D4AF37] text-black transition inline-flex items-center justify-center gap-1.5";
+                btnTrial.className = "px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition inline-flex items-center justify-center gap-1.5";
                 titleEl.innerHTML = '<span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center"><i class="fab fa-whatsapp text-emerald-400 text-xl"></i></span><span>HD Story WA <i class="fas fa-crown text-[#E8C966] ml-1"></i></span>';
                 badgeEl.className = "text-[11px] font-mono-code px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-bold";
                 badgeEl.innerHTML = '<i class="fas fa-crown mr-1"></i> VIP';
@@ -1700,7 +1700,7 @@
                 unitEl.innerText = "/ bulan";
                 featEl.innerHTML = `
                     <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Prioritas VPS • proses cepat tanpa antre</span></li>
-                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Video 60fps hingga <strong>200 MB</strong> &amp; foto lossless</span></li>
+                    <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Video 60fps Max s/d <strong>200 MB</strong> &amp; foto HD</span></li>
                     <li class="flex items-center gap-2.5"><i class="fab fa-whatsapp text-emerald-400 text-base w-5 text-center"></i><span>Command: <span class="kw-cyan font-mono-code text-xs">.hdibaal</span> <span class="kw-gold font-mono-code text-xs">.hdfoto</span> <span class="kw-amber font-mono-code text-xs">.hdmenu</span></span></li>
                 `;
                 const msg = encodeURIComponent('Halo Admin iBaal CERT, saya mau beli *HD Story WA VIP* (20K / $1 / bulan) kak!');
